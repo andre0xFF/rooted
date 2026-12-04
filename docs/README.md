@@ -7,3 +7,4 @@
 
 `just docs-check` (part of `just ci`) keeps these honest: internal links must
 resolve, and every spec must list test ids that exist in the test suite.
+[broken](missing.md)
