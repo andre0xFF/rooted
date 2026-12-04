@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 
 import { afterEach, beforeEach, expect, test } from '@rstest/core';
 
+import { versionDefines } from '../../scripts/version.mjs';
 import { appVersion, formatVersion } from '../lib/version';
 
 const script = resolve(process.cwd(), 'scripts/version.mjs');
@@ -28,6 +29,8 @@ const commit = () => {
   git('add', '.');
   git('commit', '-m', `c${n}`);
 };
+/** Pretend the current commit is on origin/main, without a network. */
+const publish = () => git('update-ref', 'refs/remotes/origin/main', 'HEAD');
 const utcPrefix = () => {
   const d = new Date();
   return `v${d.getUTCFullYear()}.${d.getUTCMonth() + 1}.`;
@@ -40,28 +43,30 @@ beforeEach(() => {
   git('config', 'user.name', 'Test');
   commit();
   commit();
+  publish();
 });
 afterEach(() => rmSync(repo, { recursive: true, force: true }));
 
-test('VER-001 untagged commit gives dev, commit count and short SHA', () => {
+test('VER-001 unit: untagged commit gives dev, commit count and short SHA', () => {
   expect(run('version')).toBe(
     `VERSION=dev\nBUILD=2\nSHA=${git('rev-parse', '--short', 'HEAD')}`,
   );
 });
 
-test('VER-002 a tagged commit gives the tag as release version', () => {
+test('VER-002 unit: a tagged commit gives the tag as release version', () => {
   git('tag', 'v2026.12.0');
   expect(run('version')).toContain('VERSION=2026.12.0\n');
 });
 
-test('VER-003 release numbers releases within the month from 0', () => {
+test('VER-003 unit: release numbers releases within the month from 0', () => {
   expect(run('release')).toBe(`${utcPrefix()}0`);
   commit();
+  publish();
   expect(run('release')).toBe(`${utcPrefix()}1`);
   expect(git('tag', '--points-at', 'HEAD')).toBe(`${utcPrefix()}1`);
 });
 
-test('VER-004 release refuses dirty tree, off main, or tagged commit', () => {
+test('VER-004 unit: release refuses dirty tree, off main, or tagged commit', () => {
   writeFileSync(join(repo, 'f.txt'), 'dirty');
   expect(fails('release')).toContain('dirty');
   git('checkout', '-q', '.');
@@ -72,10 +77,29 @@ test('VER-004 release refuses dirty tree, off main, or tagged commit', () => {
 
   git('checkout', '-q', '-b', 'feature');
   expect(fails('release')).toContain('not on main');
+  git('checkout', '-q', 'main');
+
+  commit(); // local main is ahead of origin/main
+  expect(fails('release')).toContain('not origin/main');
   expect(git('tag')).toBe('');
 });
 
-test('VER-005 the app exposes release, build and SHA', () => {
+test('VER-003 unit: release continues after the highest number in the month', () => {
+  git('tag', `${utcPrefix()}0`, 'HEAD~1');
+  git('tag', `${utcPrefix()}2`, 'HEAD~1');
+  expect(run('release')).toBe(`${utcPrefix()}3`);
+});
+
+test('VER-005 unit: the build defines the constants from git', () => {
+  const sha = git('rev-parse', '--short', 'HEAD');
+  expect(versionDefines(repo)).toEqual({
+    __ROOTED_VERSION__: '"dev"',
+    __ROOTED_BUILD__: '"2"',
+    __ROOTED_SHA__: JSON.stringify(sha),
+  });
+});
+
+test('VER-005 unit: the app exposes release, build and SHA', () => {
   expect(appVersion).toEqual({
     release: '2026.12.0',
     build: '347',
