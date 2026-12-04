@@ -119,6 +119,16 @@ Decided in review of this brief (AXFF-162):
    lists public gardens (for example a community or showcase area), because it
    needs a place to be found and a way to report bad content.
 
+   On a phone, a link is easy to lose. So the link-only level must meet
+   these needs when it is specified:
+   - The owner sends the link with the phone's share sheet (messages, email),
+     so it stays in that conversation, or shows it as a QR code on site.
+   - Opening the link works on any device: it opens the Rooted app if it is
+     installed, and the web version if not. Viewing needs no account.
+   - A signed-in person who opens a link garden can save it. Saved gardens
+     show in their Gardens list, marked "View only", so they never need the
+     link again.
+
 ## Open questions
 
 None for this slice. For later slices:
