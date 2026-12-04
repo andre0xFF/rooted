@@ -8,7 +8,7 @@ Reader: anyone who wants to know what Rooted is and what state it is in.
 
 Rooted joins two things:
 
-- **Management.** Plots, plantings, tasks, inventory and harvests. Businesses also get jobs and clients.
+- **Management.** Gardens, beds, plantings, tasks, inventory and harvests. Businesses also get jobs and clients.
 - **Knowledge.** Guidance on plants, pests and seasons. The guidance is tied to your own garden.
 
 ## Status
