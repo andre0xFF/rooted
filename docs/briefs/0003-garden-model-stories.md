@@ -1,9 +1,11 @@
-# Brief 0002: User stories and acceptance criteria
+# Brief 0003: User stories and acceptance criteria
 
 Status: draft (Spec stage, product part)
 
-Context: [brief](0002-garden-model.md). Flows and screens:
-[0002-garden-model-flows.md](0002-garden-model-flows.md).
+Context: [brief](0003-garden-model.md). Flows and screens:
+[design/0003-garden-model.md](../design/0003-garden-model.md). Terms and roles
+follow the brief's terms table (ADR 0002: the garden is the unit of ownership
+and access).
 
 Rules for this file:
 
@@ -13,33 +15,35 @@ Rules for this file:
   `docs/specs/`. The spec lists the ids it covers.
 - "R1" and "R2" mark the release from the brief. Personas: P1 home gardener,
   P2 market gardener, P3 garden-maintenance business.
+- "Garden" is one place. Criteria with the prefix `SITE-` keep their ids from
+  the first draft; they now describe gardens, not a separate site entity.
 - Default numbers (for example "3 days") are product defaults the user can
   change where the criterion says so.
 
-## E1. Places: sites, plots and beds
+## E1. Places: gardens, areas and beds
 
 **S1.1 (R1, P1).** As a home gardener, I want to add my beds by name and type,
 so that the app matches how my garden is laid out.
 
-- BED-001: A new user sees an empty state on first open with one primary action, "Add your first bed". No site or plot setup is required before the first bed.
+- BED-001: A garden with no beds shows an empty state with one primary action, "Add your first bed", and the text "A bed can be a raised bed, a row, a greenhouse bench or a group of pots." No area setup is required before the first bed.
 - BED-002: Creating a bed requires only a name. Type (raised bed, row, in-ground, container group, greenhouse bench, other), size (length × width, or count of containers) and sun exposure (full sun, part shade, shade) are optional.
-- BED-003: On first bed creation the app asks for the site location once (place search or "use my location") to set frost dates. The user can skip; skipped location shows a banner on the knowledge pages "Add your location for planting dates".
-- BED-004: Bed names are unique within a plot (or within the site when the bed has no plot). A duplicate name shows an inline error and the bed is not saved.
-- BED-005: The site screen lists all beds as cards. Each card shows name, type, count of active plantings, and the count of tasks due today.
+- BED-003: On first bed creation the app asks for the garden location once (if the garden has none) (place search or "use my location") to set frost dates. The user can skip; skipped location shows a banner on the knowledge pages "Add your location for planting dates".
+- BED-004: Bed names are unique within a garden. A duplicate name shows an inline error and the bed is not saved.
+- BED-005: The garden screen lists all beds as cards. Each card shows name, type, count of active plantings, and the count of tasks due today.
 
 **S1.2 (R1, P1, P2).** As a grower with several areas, I want to group beds into
-plots, so that I can find a bed fast.
+areas, so that I can find a bed fast.
 
-- BED-010: A user can create a plot and move a bed into or out of a plot. The bed keeps its plantings, care plans and history.
-- BED-011: The site screen groups bed cards under plot headings. Beds without a plot show under "Other beds".
-- BED-012: Plots are hidden in the UI (no headings) while a site has 0 plots.
+- BED-010: A user can create an area and move a bed into or out of an area. The bed keeps its plantings, care plans and history.
+- BED-011: The garden screen groups bed cards under area headings. Beds without an area show under "Other beds".
+- BED-012: Area headings are hidden while a garden has 0 areas.
 
 **S1.3 (R1).** As a grower, I want to archive a bed I no longer use, so that it
 leaves my lists without losing its history.
 
 - BED-020: Archiving a bed with active plantings asks the user to finish or move each active planting first; the dialog lists them.
-- BED-021: An archived bed shows no tasks, does not appear on the site screen, and remains visible under "Archived" with its full history.
-- BED-022: Deleting a bed is possible only from the archived state and needs a confirm step that shows the number of plantings and harvest records that will be deleted.
+- BED-021: An archived bed shows no tasks, does not appear on the garden screen, and remains visible under "Archived" with its full history.
+- BED-022: Only the owner can delete a bed, and only from the archive. The confirm step shows the bed name and the number of plantings and harvest records that will be deleted. Editors see no delete action. The same rule applies to areas, plantings and gardens (archive first, then delete from the archive).
 
 ## E2. Plantings
 
@@ -66,8 +70,8 @@ across my garden, so that I can care for them together (for example "all
 tomatoes" or "patio pots").
 
 - GRP-001: A group has a name and one or more members. A member is a bed or a planting. A group can mix both.
-- GRP-002: A planting or bed can be in more than one group.
-- GRP-003: The user can create a group from a multi-select on the site screen (beds) or on a plant's knowledge page ("Group all my tomatoes").
+- GRP-002: A planting or bed can be in more than one group. All members of a group are in the same garden.
+- GRP-003: The user can create a group from a multi-select on the garden screen (beds) or on a plant's knowledge page ("Group all my tomatoes").
 - GRP-004: "Group all my <plant>" creates a group of all active plantings of that plant. Plantings of that plant added later are **not** added automatically; the group screen shows "2 new tomato plantings are not in this group — add them?".
 - GRP-005: Deleting a group deletes its care plans after a confirm step that lists them. Members are not changed.
 
@@ -125,9 +129,9 @@ flooded with notifications.
 so that I know what to do and what to plant next.
 
 - KNOW-001: Each library plant has a page with: water need (low, medium, high), sun need, spacing, days to harvest, sow and plant-out windows, common pests and diseases, and companion notes.
-- KNOW-002: When the site has a location, sow and plant-out windows show as dates for this site (for example "Sow outdoors 15 Apr – 31 May"), not as generic months.
+- KNOW-002: When the garden has a location, sow and plant-out windows show as dates for this garden (for example "Sow outdoors 15 Apr – 31 May"), not as generic months.
 - KNOW-003: A plant page opened from a planting also shows that planting's stage and the next stage's typical timing (for example "Harvest from about 12 Jul").
-- KNOW-004: A bed screen has "What can I plant here now?". It lists library plants whose sow or plant-out window includes today at the site, sorted so that plants of a different family from the last finished planting in the bed show first.
+- KNOW-004: A bed screen has "What can I plant here now?". It lists library plants whose sow or plant-out window includes today at the garden, sorted so that plants of a different family from the last finished planting in the bed show first.
 - KNOW-005: Pest and disease pages list symptoms, a photo, and actions. "Start a pest check" creates a once-only pest-check task on the chosen bed or group.
 
 ## E8. Bed history and harvests
@@ -156,29 +160,29 @@ complete today's tasks without a connection, so that the app works where I work.
 - OFF-003: When the connection returns, pending changes sync without user action, and the marker goes away.
 - OFF-004: Creating beds and plantings offline is not required in R1. These actions show "Needs a connection" and stay disabled.
 
-## E10. Businesses: sites, clients and teams (R2)
+## E10. Businesses: many gardens, clients and sharing (R2)
 
-**S10.1 (R2, P2, P3).** As a business owner, I want separate sites, one per
-location or client, so that I never mix up gardens.
+**S10.1 (R2, P2, P3).** As a business owner, I want one garden per
+location or client, so that I never mix up client gardens.
 
-- SITE-001: A garden can have more than one site. Each site has a name, a location, and optional client name, phone and email.
-- SITE-002: When a garden has 2 or more sites, a site switcher shows at the top of every screen. The Today list has a filter "All sites / <site>" and groups rows by site first.
-- SITE-003: When a garden has 1 site, the site switcher and site grouping are hidden.
+- SITE-001: One account can have a role on many gardens. Each garden has a name, a location, and optional client name, phone and email.
+- SITE-002: When an account has a role on 2 or more gardens, a garden switcher shows at the top of every screen. The Today list has a filter "All gardens / <garden>" and groups rows by garden first.
+- SITE-003: When an account has a role on 1 garden, the garden switcher and garden grouping are hidden.
 
-**S10.2 (R2, P2, P3).** As a business owner, I want to invite helpers and assign
-tasks to them, so that each person knows their work.
+**S10.2 (R2, P2, P3).** As a business owner, I want to share gardens with helpers and
+assign tasks to them, so that each person knows their work.
 
-- TEAM-001: An owner can invite a person by email. Roles: owner (all actions, invites, deletes) and member (sees assigned sites; completes tasks, logs harvests and notes; cannot delete beds, sites or plans).
-- TEAM-002: An owner can assign a care plan or a single task to one member. Assigned tasks show the assignee's initials on the row.
-- TEAM-003: A member's Today list shows by default only tasks assigned to them, with a toggle "All tasks at my sites".
+- TEAM-001: The owner of a garden can invite a person by email and give them a role on that garden: editor or viewer. The owner can share several gardens in one step; this gives one role per garden. Each role allows exactly the actions in the brief's role table: an editor sees the garden, completes tasks, logs harvests and notes, adds, edits and archives, but cannot delete or manage roles; a viewer only sees.
+- TEAM-002: An owner can assign a care plan or a single task to one editor of that garden. Assigned tasks show the assignee's initials on the row.
+- TEAM-003: An editor's Today list shows by default only tasks assigned to them, with a toggle "All tasks in my gardens".
 - TEAM-004: Each completed task records who completed it and when; this shows in the bed history.
 
 **S10.3 (R2, P3).** As a garden-maintenance business, I want a visit view and a
 visit summary for the client, so that I can show what was done.
 
-- SITE-010: A site has a "Visit" view: all tasks due at that site up to and including today, in one list, with notes from the last visit.
-- SITE-011: "Finish visit" creates a summary of completed tasks, notes and photos from that day at that site. The owner can share it as a link or a PDF.
-- SITE-012: A shared summary contains no data from other sites and no team-internal notes (notes marked "internal").
+- SITE-010: A garden has a "Visit" view: all tasks due in that garden up to and including today, in one list, with notes from the last visit.
+- SITE-011: "Finish visit" creates a summary of completed tasks, notes and photos from that day in that garden. The owner can share it as a link or a PDF.
+- SITE-012: A shared summary contains no data from other gardens and no team-internal notes (notes marked "internal").
 
 ## Traceability to success measures
 

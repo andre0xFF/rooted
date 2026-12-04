@@ -1,23 +1,24 @@
-# Brief 0002: Flows, screens and states
+# Design 0003: Garden model — flows, screens and states
 
 Status: draft (Design stage, UX part)
 
-Context: [brief](0002-garden-model.md),
-[stories](0002-garden-model-stories.md). Criterion ids in brackets link each
+Context: [brief](../briefs/0003-garden-model.md),
+[stories](../briefs/0003-garden-model-stories.md). Criterion ids in brackets link each
 flow step to its acceptance criterion.
 
 ## Navigation
 
 Four tabs on mobile (bottom bar) and web/desktop (left rail):
 
-| Tab     | Content                                                       |
-| ------- | ------------------------------------------------------------- |
-| Today   | Tasks due today and overdue, rolled up by bed or group.       |
-| Garden  | Site screen: plots and bed cards; groups.                     |
-| Learn   | Plant library, pests, seasonal "plant now" list for the site. |
-| Account | Reminders, location, team (R2), archived beds.                |
+| Tab     | Content                                                         |
+| ------- | --------------------------------------------------------------- |
+| Today   | Tasks due today and overdue, rolled up by bed or group.         |
+| Garden  | Garden screen: bed cards under area headings; groups.           |
+| Learn   | Plant library, pests, seasonal "plant now" list for the garden. |
+| Account | Reminders, location, team (R2), archived beds.                  |
 
-R2 adds a site switcher above the tab content when there are 2 or more sites
+R2 adds a garden switcher above the tab content when the account has a role on
+2 or more gardens
 [SITE-002, SITE-003].
 
 ## Flow 1: First run to first reminder (P1)
@@ -75,7 +76,7 @@ Criteria: GRP-001, GRP-003, GRP-004, CARE-001.
 flowchart TD
   B[Bed screen] --> P[What can I plant here now?]
   P --> L[List: plants in window today, other families first]
-  L --> K[Plant page with dates for this site]
+  L --> K[Plant page with dates for this garden]
   K --> A[Add as planting: stage planned or sown]
 ```
 
@@ -85,9 +86,9 @@ Criteria: KNOW-002, KNOW-004, PLT-010. Target: SM6.
 
 ```mermaid
 flowchart TD
-  O[Owner: site switcher / All sites] --> AS[Assign plan or task to member]
-  AS --> M[Member Today: My tasks, grouped by site]
-  M --> V[Site Visit view]
+  O[Owner: garden switcher / All gardens] --> AS[Assign plan or task to editor]
+  AS --> M[Editor Today: My tasks, grouped by garden]
+  M --> V[Garden Visit view]
   V --> C[Complete tasks, notes, photos]
   C --> F[Finish visit]
   F --> S[Summary: share link or PDF to client]
@@ -95,6 +96,25 @@ flowchart TD
 
 Criteria: SITE-002, TEAM-002, TEAM-003, TEAM-004, SITE-010, SITE-011, SITE-012.
 Target: SM5.
+
+## Flow 6: Archive, then delete (all roles that may)
+
+```mermaid
+flowchart TD
+  B[Bed screen · menu] --> A{Active plantings?}
+  A -- yes --> F[Dialog lists them: finish or move each]
+  F --> A
+  A -- no --> AR[Archive: bed leaves Garden and Today]
+  AR --> L[Account · Archived: bed with full history]
+  L --> R[Restore: owner or editor]
+  L --> D{Role is owner?}
+  D -- no --> N[No Delete action shown]
+  D -- yes --> C[Confirm: bed name, n plantings, n harvest records]
+  C --> X[Deleted permanently]
+```
+
+Criteria: BED-020, BED-021, BED-022. The same flow applies to areas, plantings
+and gardens.
 
 ## Screens (text wireframes)
 
@@ -119,12 +139,12 @@ Target: SM5.
 └──────────────────────────────────────┘
 ```
 
-### Garden (site screen)
+### Garden screen
 
 ```text
 ┌──────────────────────────────────────┐
 │ Back garden                 + Bed    │
-│ RAISED BEDS (plot)                   │
+│ RAISED BEDS (area)                   │
 │ ┌───────────────┐ ┌───────────────┐  │
 │ │ Bed 1         │ │ Bed 2         │  │
 │ │ Raised · 4 pl │ │ Raised · 6 pl │  │
@@ -158,14 +178,14 @@ selected bed or task on the right) when the window is ≥ 960 px wide.
 
 ## States
 
-| Screen       | Empty                                                      | Loading               | Error                                                                     | Success                         |
-| ------------ | ---------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------- | ------------------------------- |
-| Garden       | "Add your first bed" with one button [BED-001]             | Skeleton cards, max 3 | "Could not load your garden. Try again" + retry; cached data if any       | Bed cards                       |
-| Today        | "Nothing due today. Next: Water Bed 1, Thu" [TODAY-006]    | Skeleton rows         | Offline: cached list + "Offline" bar [OFF-001]                            | Rows; "Done" + Undo [TODAY-010] |
-| Bed          | "No plantings yet" + Add plantings + What can I plant now? | Skeleton list         | Save fails: inline message, input kept                                    | Planting list                   |
-| Plant search | "No match. Add '<text>' as a custom plant" [PLT-003]       | Spinner after 300 ms  | Offline: "Needs a connection" [OFF-004]                                   | Results, multi-select           |
-| Plant page   | —                                                          | Skeleton sections     | Location missing: banner "Add your location for planting dates" [BED-003] | Dates for this site [KNOW-002]  |
-| History      | "Nothing recorded yet"                                     | Skeleton rows         | Older than 12 months offline: "Connect to see older history"              | Filter by year [HIST-002]       |
+| Screen       | Empty                                                      | Loading               | Error                                                                     | Success                          |
+| ------------ | ---------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------- | -------------------------------- |
+| Garden       | "Add your first bed" with one button [BED-001]             | Skeleton cards, max 3 | "Could not load your garden. Try again" + retry; cached data if any       | Bed cards                        |
+| Today        | "Nothing due today. Next: Water Bed 1, Thu" [TODAY-006]    | Skeleton rows         | Offline: cached list + "Offline" bar [OFF-001]                            | Rows; "Done" + Undo [TODAY-010]  |
+| Bed          | "No plantings yet" + Add plantings + What can I plant now? | Skeleton list         | Save fails: inline message, input kept                                    | Planting list                    |
+| Plant search | "No match. Add '<text>' as a custom plant" [PLT-003]       | Spinner after 300 ms  | Offline: "Needs a connection" [OFF-004]                                   | Results, multi-select            |
+| Plant page   | —                                                          | Skeleton sections     | Location missing: banner "Add your location for planting dates" [BED-003] | Dates for this garden [KNOW-002] |
+| History      | "Nothing recorded yet"                                     | Skeleton rows         | Older than 12 months offline: "Connect to see older history"              | Filter by year [HIST-002]        |
 
 ## Accessibility notes
 
