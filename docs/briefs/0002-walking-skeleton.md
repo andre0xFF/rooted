@@ -132,8 +132,11 @@ Decided in review of this brief (AXFF-162):
    | Editor | View, and add, edit and delete plots and plantings                |
    | Viewer | View the garden, its plots and plantings; change nothing          |
 
+   Everyone with a role on a garden, viewers included, sees who else has a
+   role on it and which role. Accounts have no names yet, so each person shows
+   as their email address. People who see a public garden without a role do
+   not see this list.
+
 ## Open questions
 
-None for this slice. For later slices: what does a viewer, or anyone seeing a
-public garden, see of the people on it? Proposed: nothing; they never see the
-other people's emails.
+None for this slice.
