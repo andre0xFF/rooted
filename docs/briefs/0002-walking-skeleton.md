@@ -49,7 +49,8 @@ The slice is successful when all of these are true:
 ## Non-goals
 
 - Tasks, inventory, harvests, clients or jobs.
-- Sharing a garden with other users. It is the next slice (decision 7).
+- Sharing a garden with other users (decision 7) and garden visibility
+  settings (decision 8).
 - All knowledge content: plant database, pests, seasonal guidance. A plant is
   free text in this slice.
 - Plot sizes, maps, layouts or photos.
@@ -102,9 +103,28 @@ Decided in review of this brief (AXFF-162):
    screen. Sharing (inviting by email, roles, removing access) is the next
    slice. This slice must not make sharing harder to add: data belongs to a
    garden, and access to a garden is given per account.
+8. **Gardens have a visibility; in this slice every garden is private.**
+   Visibility decides who can _see_ a garden. Only its owner and members
+   (decision 7) can ever _change_ it, whatever the visibility. The three levels:
+
+   | Visibility           | Who can see it                                           |
+   | -------------------- | -------------------------------------------------------- |
+   | Private (default)    | The owner and the people it is shared with               |
+   | Anyone with the link | Also anyone who opens its link; not listed or searchable |
+   | Public               | Anyone; listed where Rooted shows public gardens         |
+
+   This slice has no visibility setting: every garden is private, as WS-48
+   tests. "Anyone with the link" comes after sharing; it lets a business show a
+   client their garden without an account. "Public" waits for a feature that
+   lists public gardens (for example a community or showcase area), because it
+   needs a place to be found and a way to report bad content.
 
 ## Open questions
 
-None for this slice. For the garden-sharing slice: which roles do we need?
-Proposed: owner (everything, including delete and managing who has access)
-and member (view and edit plots and plantings).
+None for this slice. For later slices:
+
+1. **Sharing roles.** Proposed: owner (everything, including delete and
+   managing who has access) and member (view and edit plots and plantings).
+2. **What a non-member sees** of a link-only or public garden. Proposed:
+   garden, plot and planting names and dates, read only; never the members'
+   emails.
