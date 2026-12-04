@@ -1,15 +1,19 @@
-# How to test the app
+# Contributing
 
-**Reader:** a developer or tester who has a checkout of the repository and wants to test the app.
+**Reader:** a developer or tester who has a checkout of the repository and wants to change or test the app.
+
+Every change follows the lifecycle in [process](process.md). Open a PR. The `ci` check must pass before merge.
+
+## How to test the app
 
 The app is one Lynx codebase. The build makes two bundles: a `web` bundle and a `lynx` bundle. See [architecture](architecture.md) for details.
 
-## Before you start
+### Before you start
 
 1. Run `mise install`. This installs the pinned Node and `just`.
 2. Run `just setup`. This installs the locked dependencies.
 
-## Automated tests (all platforms)
+### Automated tests (all platforms)
 
 The automated tests run in a simulated browser (jsdom). They do not run on a device. They cover the code that all platforms share.
 
@@ -24,7 +28,7 @@ The automated tests run in a simulated browser (jsdom). They do not run on a dev
 
 Run `just ci` before you open a PR.
 
-## Web and desktop
+### Web and desktop
 
 Status: supported.
 
@@ -36,7 +40,7 @@ Open question: the exact URL and the page that shows the web bundle are not docu
 
 Open question: the repository has no desktop shell. Test desktop in a desktop browser.
 
-## Android
+### Android
 
 Status: partly supported. A native build is not set up.
 
@@ -47,7 +51,7 @@ Status: partly supported. A native build is not set up.
 
 Open question: the repository does not document how to install Lynx Explorer on an Android device or emulator. Nobody verified the Lynx Explorer flow for this project.
 
-## iOS
+### iOS
 
 Status: partly supported. A native build is not set up.
 
@@ -57,11 +61,11 @@ Status: partly supported. A native build is not set up.
 
 Open question: the repository does not document how to install Lynx Explorer on an iOS device or simulator. Nobody verified the Lynx Explorer flow for this project.
 
-## Debug a running page
+### Debug a running page
 
 The `agent-lynx` dev dependency debugs a running Lynx page. It can inspect the UI, read logs and interact with elements. See [AGENTS.md](../AGENTS.md) for the reference.
 
-## Open questions
+### Open questions
 
 - Which URL shows the web bundle during `npm run dev`?
 - Which steps install and use Lynx Explorer on Android and iOS?

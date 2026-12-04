@@ -2,7 +2,7 @@
 
 - [Process](process.md): how a feature goes from brief to shipped.
 - [Architecture](architecture.md): the system as built today.
-- [Testing](testing.md): how to test the app on each platform.
+- [Contributing](contributing.md): how to contribute, and how to test the app on each platform.
 - [Specs](specs/_template.md): one spec per feature; start from the template.
 - [Decisions](decisions.md): index of ADRs in [adr/](adr/0001-justfile-over-dagger.md).
 
