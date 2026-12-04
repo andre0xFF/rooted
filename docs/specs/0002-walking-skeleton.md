@@ -41,13 +41,13 @@ site as one garden. Garden sharing (decision 7) and business-only features
 
 The slice is successful when all of these are true:
 
-| #   | Measure                                                                                                                  | Target                                                                | How we measure                                             |
-| --- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------- |
-| S1  | New users go from the sign-in screen to their first saved planting without help, including the trip to their email inbox | ≥ 8 of 10 test users, median ≤ 3 minutes                              | Moderated test: 5 home gardeners, 5 business users         |
-| S2  | A business user finds the plantings of a named plot in a named garden, with 20 gardens in the account                    | ≥ 9 of 10 attempts in ≤ 20 seconds                                    | Same moderated test, seeded account                        |
-| S3  | Data saved on one client (web or mobile) shows on the other client after sign-in or refresh                              | 100% of the spec sync tests pass | Automated tests WS-40, WS-41                               |
-| S4  | Every acceptance criterion in the spec has a passing test                                                                | 100%                                                                  | `just ci` (docs-check)                                     |
-| S5  | The sign-in code email arrives after the user asks for it                                                                | ≥ 95 of 100 requests within 60 seconds                                | Timed test sign-ins to Gmail, Outlook and iCloud addresses |
+| #   | Measure                                                                                                                  | Target                                   | How we measure                                             |
+| --- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- | ---------------------------------------------------------- |
+| S1  | New users go from the sign-in screen to their first saved planting without help, including the trip to their email inbox | ≥ 8 of 10 test users, median ≤ 3 minutes | Moderated test: 5 home gardeners, 5 business users         |
+| S2  | A business user finds the plantings of a named plot in a named garden, with 20 gardens in the account                    | ≥ 9 of 10 attempts in ≤ 20 seconds       | Same moderated test, seeded account                        |
+| S3  | Data saved on one client (web or mobile) shows on the other client after sign-in or refresh                              | 100% of the spec sync tests pass         | Automated tests WS-40, WS-41                               |
+| S4  | Every acceptance criterion in the spec has a passing test                                                                | 100%                                     | `just ci` (docs-check)                                     |
+| S5  | The sign-in code email arrives after the user asks for it                                                                | ≥ 95 of 100 requests within 60 seconds   | Timed test sign-ins to Gmail, Outlook and iCloud addresses |
 
 ### Non-goals
 

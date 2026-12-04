@@ -11,7 +11,7 @@ check must pass and a PR is required, for everyone.
 
 ## Where a decision goes
 
-- **Product or scope choice** (who, what is in or out, how it behaves): the spec's *Product decisions*.
+- **Product or scope choice** (who, what is in or out, how it behaves): the spec's _Product decisions_.
 - **Technical choice that constrains future work** (tools, structure, data, protocols): an ADR in `docs/adr/`, added to [decisions.md](decisions.md), written when the choice is made.
 - **How the system is built now**: [architecture.md](architecture.md), updated at docs sync.
 
