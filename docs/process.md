@@ -12,4 +12,4 @@ check must pass and a PR is required, for everyone.
 
 ## Local commands
 
-`just setup`, `just lint`, `just typecheck`, `just test`, `just build-web`, `just docs-check`, and `just ci` (all of them).
+`just setup`, `just lint`, `just typecheck`, `just test`, `just build-web`, `just docs-check`, `just version` (release version, build number, short SHA), `just release` (tag `main` as the next `vYYYY.M.N`), and `just ci` (all but the last two).
