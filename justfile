@@ -1,6 +1,7 @@
 # Rooted task runner. CI only ever calls `just ci`.
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+# List all available recipes.
 default:
     @just --list
 
