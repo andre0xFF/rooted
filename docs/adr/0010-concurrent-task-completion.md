@@ -1,14 +1,13 @@
-# 0004: Two people complete the same task offline
+# 0010: Two people complete the same task offline
 
 Status: proposed
 
-Answers question Q3 of the garden-model brief
-([PR #15](https://github.com/andre0xFF/rooted/pull/15)).
+Answers question Q3 of the garden-model brief (brief 0003).
 
 ## Context
 
 Tasks can be completed, skipped and snoozed offline
-([ADR 0003](0003-offline-command-outbox.md)). Two people (a household that
+([ADR 0009](0009-offline-task-actions-outbox.md)). Two people (a household that
 shares a garden, or an R2 team), or one person on two devices, can act on the
 same task before either device syncs. Examples:
 
@@ -59,7 +58,7 @@ Option E.
      with the latest `occurredAt`, or its planned due date when there is no
      snooze. A snooze on a done or skipped task changes nothing.
 3. **One id per occurrence.** A recurring task's id comes from its plan and its
-   sequence number: `task:<carePlanId>:<n>`. A plan has at most one open task.
+   sequence number: a name-based UUID (v5) of `<carePlanId>:<n>`. A plan has at most one open task.
    When task `n` closes, every device makes task `n + 1` with the same id, so
    there are no duplicates. Its due date comes from the resolution date of
    task `n` (CARE-010, CARE-012). When a device learns of an earlier "done",
@@ -67,7 +66,7 @@ Option E.
 4. **Partial completion** (TODAY-011). A "done" action lists the plantings it
    covered. A plant-only follow-up task exists for each planting of the target
    that no counted "done" covers. Its id is
-   `follow-up:<taskId>:<plantingId>`. If Ana leaves the basil out and Rui
+   a name-based UUID (v5) of `follow-up:<taskId>:<plantingId>`. If Ana leaves the basil out and Rui
    waters all of Bed 2, the basil is covered and no follow-up task stays open.
    If both leave it out, there is one follow-up task, not two.
 5. **Notes and harvests are appended.** Each has its own id. Two harvests are
@@ -85,7 +84,9 @@ Option E.
   the domain core and run on the client and the server. They are tested for
   order independence (any order of the same actions gives the same state) and
   idempotency (the same action twice changes nothing): test ids SYNC-001 to
-  SYNC-008 in [spec 0003](../specs/0003-garden-model.md).
+  SYNC-008 in [spec 0003](../specs/0003-garden-model.md). Because ids are
+  fixed, the create-only `PUT` of ADR 0005 also stops duplicate next tasks
+  on the server.
 - The due date of a task can move after a sync. The Today list then shows the
   new date. This is rare and correct.
 - An account sees "done" for a task that someone else completed, with that

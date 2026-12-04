@@ -1,4 +1,4 @@
-# Brief 0002: Walking skeleton (account, garden with plots, plantings list)
+# Brief 0002: Walking skeleton (account, garden with beds, plantings list)
 
 Spec: [specs/0002-walking-skeleton.md](../specs/0002-walking-skeleton.md) ·
 Design: [design/0002-walking-skeleton.md](../design/0002-walking-skeleton.md)
@@ -6,13 +6,13 @@ Design: [design/0002-walking-skeleton.md](../design/0002-walking-skeleton.md)
 ## Problem
 
 Growers track what is planted where in notebooks, spreadsheets and memory.
-When a season gets busy, they lose track of which plot holds what and when it
+When a season gets busy, they lose track of which bed holds what and when it
 went in. A gardening business has the same problem across many client sites.
 
 Rooted has no product yet. This first slice is a **walking skeleton**: the
 smallest set of user-visible behaviour that goes through every layer of the
 system (sign-in, stored data, web and mobile clients). It answers one user
-question: _"What is planted in each of my plots?"_ It also proves that the
+question: _"What is planted in each of my beds?"_ It also proves that the
 architecture works end to end before we add more features.
 
 ## Personas
@@ -27,7 +27,7 @@ free time, one-handed phone use outdoors, and no patience for set-up.
 maintains 20–40 client gardens. He keeps a record per site on a desktop in the
 office. His crew records work on phones on site. His goal is to know, for each
 client garden, what is planted in each bed. His constraints are many gardens
-with similar plot names ("Front bed"), names that must be clear at a glance,
+with similar bed names ("Front bed"), names that must be clear at a glance,
 and a phone signal on site that is usually, but not always, good.
 
 Both personas use the same flows in this slice. A business models each client
@@ -41,7 +41,7 @@ The slice is successful when all of these are true:
 | #   | Measure                                                                                                                  | Target                                                                | How we measure                                             |
 | --- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------- |
 | S1  | New users go from the sign-in screen to their first saved planting without help, including the trip to their email inbox | ≥ 8 of 10 test users, median ≤ 3 minutes                              | Moderated test: 5 home gardeners, 5 business users         |
-| S2  | A business user finds the plantings of a named plot in a named garden, with 20 gardens in the account                    | ≥ 9 of 10 attempts in ≤ 20 seconds                                    | Same moderated test, seeded account                        |
+| S2  | A business user finds the plantings of a named bed in a named garden, with 20 gardens in the account                     | ≥ 9 of 10 attempts in ≤ 20 seconds                                    | Same moderated test, seeded account                        |
 | S3  | Data saved on one client (web or mobile) shows on the other client after sign-in or refresh                              | 100% of the [spec](../specs/0002-walking-skeleton.md) sync tests pass | Automated tests WS-40, WS-41                               |
 | S4  | Every acceptance criterion in the spec has a passing test                                                                | 100%                                                                  | `just ci` (docs-check)                                     |
 | S5  | The sign-in code email arrives after the user asks for it                                                                | ≥ 95 of 100 requests within 60 seconds                                | Timed test sign-ins to Gmail, Outlook and iCloud addresses |
@@ -53,7 +53,7 @@ The slice is successful when all of these are true:
   settings (decision 8).
 - All knowledge content: plant database, pests, seasonal guidance. A plant is
   free text in this slice.
-- Plot sizes, maps, layouts or photos.
+- Bed sizes, maps, layouts or photos.
 - Offline editing. The app shows a clear error when it cannot reach the server.
 - Passwords, and so password reset. Sign-in is by emailed code (see
   decisions).
@@ -68,7 +68,7 @@ The slice is successful when all of these are true:
 Decided in review of this brief (AXFF-162):
 
 1. **Account deletion is a follow-up slice.** A user must be able to delete
-   their own account, and all its gardens, plots and plantings, from inside the
+   their own account, and all its gardens, beds and plantings, from inside the
    app. Apple requires this for any app that lets users sign up. It is not
    needed to prove the architecture, so it ships as its own small slice before
    any App Store release.
@@ -78,11 +78,12 @@ Decided in review of this brief (AXFF-162):
 3. **Online only.** We expect crews to have signal most of the time, so
    offline editing stays out. If tests or support show crews often lose
    signal, we raise it as a new slice.
-4. **The UI says "plot".** A plot is any named growing area: a bed, a row, a
-   greenhouse or a group of pots. "Bed" is too narrow for greenhouses and pots.
-   The empty state names examples ("Add a bed, row or greenhouse to this
-   garden.") so users know what a plot is. Users name each plot as they like,
-   for example "Raised bed 2".
+4. **The UI says "bed".** A bed is any named growing space that is cared
+   for as one: a raised bed, a row, a greenhouse bench or a group of pots. The
+   empty state names these examples so users know what a bed is. Users name
+   each bed as they like, for example "Raised bed 2". (Changed in AXFF-170,
+   garden model brief 0003: the first version said "plot". "Plot" is no longer
+   a UI word, so it cannot mean two things.)
 5. **Sign in with an emailed code, no passwords.** The user enters their email
    and types the 6-digit code that Rooted emails them. The first sign-in with a
    new email creates the account, so there is one flow instead of sign-up and
@@ -129,8 +130,12 @@ Decided in review of this brief (AXFF-162):
    | Role   | Can                                                               |
    | ------ | ----------------------------------------------------------------- |
    | Owner  | Everything, including rename, delete, and managing who has a role |
-   | Editor | View, and add, edit and delete plots and plantings                |
-   | Viewer | View the garden, its plots and plantings; change nothing          |
+   | Editor | View, and add, edit, archive and restore beds and plantings       |
+   | Viewer | View the garden, its beds and plantings; change nothing           |
+
+   Deleting follows the delete rule of the garden model (brief 0003, BED-022):
+   archive first, then delete only from the archive, and only the owner
+   deletes. (Changed in AXFF-170: the first version let an editor delete.)
 
    Everyone with a role on a garden, viewers included, sees who else has a
    role on it and which role. Accounts have no names yet, so each person shows
