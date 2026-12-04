@@ -9,17 +9,17 @@ disagree, the spec wins and this document must be fixed.
 
 ## Screen inventory
 
-| Id  | Screen / surface              | Purpose                                     | Criteria                   |
-| --- | ----------------------------- | ------------------------------------------- | -------------------------- |
-| S1  | Sign in                       | Enter email and password                    | WS-04, WS-05, WS-08        |
-| S2  | Sign up                       | Create an account                           | WS-01, WS-02, WS-03        |
-| S3  | Gardens                       | List the account's gardens, account menu    | WS-07, WS-10, WS-13        |
-| S4  | Garden                        | List the plots of one garden                | WS-09, WS-20, WS-23, WS-47 |
-| S5  | Plot                          | List the plantings of one plot              | WS-30, WS-33, WS-46        |
-| F1  | Garden form (create / rename) | One field: name                             | WS-11, WS-12, WS-14        |
-| F2  | Plot form (add / rename)      | One field: name                             | WS-21, WS-22, WS-24        |
-| F3  | Planting form (add / edit)    | Plant name, date planted, quantity          | WS-31, WS-32, WS-34        |
-| C1  | Delete confirmation           | Confirm deleting a garden, plot or planting | WS-15, WS-25, WS-35        |
+| Id  | Screen / surface              | Purpose                                       | Criteria                   |
+| --- | ----------------------------- | --------------------------------------------- | -------------------------- |
+| S1  | Sign in                       | Enter an email to get a code                  | WS-01, WS-03, WS-09        |
+| S2  | Enter code                    | Enter the emailed code; new code; other email | WS-02, WS-04, WS-05, WS-06 |
+| S3  | Gardens                       | List the account's gardens, account menu      | WS-08, WS-10, WS-13        |
+| S4  | Garden                        | List the plots of one garden                  | WS-48, WS-20, WS-23, WS-47 |
+| S5  | Plot                          | List the plantings of one plot                | WS-30, WS-33, WS-46        |
+| F1  | Garden form (create / rename) | One field: name                               | WS-11, WS-12, WS-14        |
+| F2  | Plot form (add / rename)      | One field: name                               | WS-21, WS-22, WS-24        |
+| F3  | Planting form (add / edit)    | Plant name, date planted, quantity            | WS-31, WS-32, WS-34        |
+| C1  | Delete confirmation           | Confirm deleting a garden, plot or planting   | WS-15, WS-25, WS-35        |
 
 Every list screen (S3, S4, S5) has four states: **loading** (WS-42), **error**
 (WS-43), **empty** (WS-10, WS-20, WS-30) and **filled**. Every form and
@@ -28,16 +28,19 @@ confirmation has three: **editing**, **saving** (WS-45) and **save error**
 
 ## Flows
 
-### First run: sign-up to first planting (success measure S1)
+### First run: first sign-in to first planting (success measure S1)
 
 ```mermaid
 flowchart TD
   A[Open app] --> B{Signed in?}
   B -- yes --> G[S3 Gardens]
   B -- no --> S1[S1 Sign in]
-  S1 -- "Create account" --> S2[S2 Sign up]
-  S2 -- valid --> G0[S3 Gardens: empty]
-  S2 -- "field error / email in use" --> S2
+  S1 -- "valid email: code emailed" --> S2[S2 Enter code]
+  S1 -- "email error" --> S1
+  S2 -- "code accepted, new email" --> G0[S3 Gardens: empty]
+  S2 -- "code accepted, known email" --> G
+  S2 -- "code not accepted / send a new code" --> S2
+  S2 -- "use a different email" --> S1
   G0 -- "Create garden" --> F1[F1 Garden form]
   F1 -- saved --> P0[S4 Garden: no plots]
   P0 -- "Add plot" --> F2[F2 Plot form]
@@ -47,8 +50,10 @@ flowchart TD
   F3 -- saved --> L1[S5 Plot: plantings list]
 ```
 
-The shortest path is 6 screens and 5 submits: sign up, create garden, add plot,
-open plot, add planting.
+There is no separate sign-up. A new email and a known email go through the same
+two screens; the first accepted code creates the account. The shortest path is
+7 screens and 5 submits plus one trip to the email inbox: email, code, create
+garden, add plot, open plot, add planting.
 
 ### Returning user: find what is in a plot (success measure S2)
 
@@ -111,32 +116,41 @@ Wireframes are low fidelity. They fix content, order and actions, not visual
 style. `[ Button ]` is a button, `( text )` is a field, `⋯` opens the options
 menu, `‹` is back.
 
-### S1 Sign in and S2 Sign up
+### S1 Sign in and S2 Enter code
 
 ```text
 ┌──────────────────────────────┐   ┌──────────────────────────────┐
-│           Rooted             │   │ ‹ Sign in                    │
-│                              │   │ Create your account          │
-│ Sign in                      │   │                              │
-│ Email                        │   │ Email                        │
-│ ( ana@example.com          ) │   │ (                          ) │
-│ Password                     │   │ Password                     │
-│ ( ••••••••••               ) │   │ (                          ) │
-│                              │   │ At least 10 characters.      │
-│ ⚠ Email or password is wrong.│   │                              │
-│                              │   │ [      Create account      ] │
-│ [         Sign in          ] │   │                              │
-│                              │   │ Already have an account?     │
-│ New to Rooted?               │   │ Sign in                      │
-│ Create account               │   │                              │
+│           Rooted             │   │ ‹ Use a different email      │
+│                              │   │ Check your email             │
+│ Sign in or create an account │   │                              │
+│                              │   │ We sent a 6-digit code to    │
+│ Email                        │   │ ana@example.com.             │
+│ ( ana@example.com          ) │   │                              │
+│                              │   │ Code                         │
+│ We'll email you a 6-digit    │   │ ( 4 8 1 _ _ _              ) │
+│ code. No password needed.    │   │ ⚠ That code is wrong or has  │
+│                              │   │   expired.                   │
+│ [       Email me a code    ] │   │ [         Sign in          ] │
+│                              │   │                              │
+│                              │   │ Send a new code in 30 s      │
 └──────────────────────────────┘   └──────────────────────────────┘
-        S1, after WS-05                     S2, editing
+          S1, editing                      S2, after WS-04
 ```
 
-- The password field has a "Show password" toggle (an accessible button, not
-  an icon only).
-- Email in use (WS-02): the error shows above the button with a "Sign in"
-  link.
+- S1 is the only entry point, for new and returning users. The heading says
+  both ("Sign in or create an account"), so nobody looks for a sign-up link.
+- The code is **one** text field with a numeric keyboard, not six separate
+  boxes. One field works with paste, with the platform's one-time-code
+  autofill (iOS suggests the code from Mail; Android from the notification),
+  and with screen readers.
+- When the sixth digit is entered, the code is submitted without pressing
+  "Sign in". The button stays for users who prefer it and for keyboard users.
+- The user may switch to their email app and back. S2 stays open with the
+  email shown, and the countdown keeps running.
+- While a code is being checked, the button shows "Signing in…" and is
+  disabled (same pattern as WS-45).
+- "Didn't get it? Check your spam folder." shows under the countdown once it
+  reaches 0.
 
 ### S3 Gardens
 
@@ -160,7 +174,7 @@ menu, `‹` is back.
 ```
 
 - `☰` is the account menu, with the label "Account menu". It shows the signed-in
-  email and "Sign out" (WS-07).
+  email and "Sign out" (WS-08).
 - In the filled state, "Create garden" stays at the end of the list. It is not a
   floating button, so it never covers the last row.
 - Garden options (rename, delete) are on S4, not on the rows. This keeps rows
@@ -186,7 +200,7 @@ menu, `‹` is back.
 ```
 
 - `⋯` "Garden options": "Rename garden", "Delete garden".
-- Garden not found (WS-09): the body shows "Garden not found." and a "Go to
+- Garden not found (WS-48): the body shows "Garden not found." and a "Go to
   Gardens" link. No options button.
 
 ### S5 Plot

@@ -14,8 +14,12 @@ non-goals are in the brief.
 
 ## Domain terms
 
-- **Account**: one person who signs in with an email and a password. All data
-  belongs to exactly one account. No other account can see it.
+- **Account**: one person, identified by their email address. There are no
+  passwords: the person signs in with a one-time code that Rooted sends to that
+  email. The first successful sign-in with a new email creates the account. All
+  data belongs to exactly one account. No other account can see it.
+- **Sign-in code**: 6 digits, sent by email. It works once, for 10 minutes, and
+  only while it is the newest code for that email.
 - **Garden**: a named place that the account manages. A home gardener usually
   has one. A business has one per client site.
 - **Plot**: a named growing area in one garden. A garden bed is a plot, and so
@@ -33,7 +37,7 @@ trailing spaces are removed before the value is checked and saved.
 | Field        | Rule                                                                       | Error text                                                                                        |
 | ------------ | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Email        | Required. Trimmed. One `@` with text before and after it. ≤ 254 characters | "Enter a valid email address."                                                                    |
-| Password     | Required. 10–128 characters                                                | "Use at least 10 characters." / "Use 128 characters or fewer."                                    |
+| Sign-in code | Required. Exactly 6 digits. Spaces are ignored                             | "Enter the 6-digit code."                                                                         |
 | Garden name  | Required. Trimmed. 1–60 characters. Unique per account, ignoring case      | "Enter a name." / "Use 60 characters or fewer." / "You already have a garden called {name}."      |
 | Plot name    | Required. Trimmed. 1–60 characters. Unique per garden, ignoring case       | "Enter a name." / "Use 60 characters or fewer." / "This garden already has a plot called {name}." |
 | Plant name   | Required. Trimmed. 1–80 characters. Need not be unique                     | "Enter a plant name." / "Use 80 characters or fewer."                                             |
@@ -49,34 +53,42 @@ bundle and the Lynx bundle unless it says otherwise.
 
 ### Account
 
-- **WS-01** Sign up: given a signed-out user on the sign-up screen, when they
-  enter a valid, unused email and a valid password and submit, then an account
-  is created, they are signed in, and the Gardens screen shows its empty state
-  (WS-10).
-- **WS-02** Email in use: when a user signs up with an email that already has an
-  account (ignoring case), then no account is created and the form shows "An
-  account with this email already exists." with a link to the sign-in screen.
-- **WS-03** Sign-up field errors: when the email or the password breaks a
-  field rule, then each invalid field shows its error text from the field rules
-  and no account is created.
-- **WS-04** Sign in: given an existing account, when the user enters its email
-  (any case) and the correct password, then the Gardens screen shows.
-- **WS-05** Wrong credentials: when the email is unknown or the password is
-  wrong, then the form shows "Email or password is wrong.". The message is the
-  same for both cases. The email stays filled in and the password field is
-  cleared.
-- **WS-06** Stay signed in: given a signed-in user, when they close and reopen
+- **WS-01** Request a code: given a signed-out user on the sign-in screen,
+  when they enter a valid email and submit, then the code screen shows "We
+  sent a 6-digit code to {email}." and one email is sent to that address. Its
+  subject is "Your Rooted sign-in code". Its body shows the code, says it
+  expires in 10 minutes, and says "If you didn't ask for this, you can ignore
+  this email.". The screen and the email are the same whether or not an
+  account exists for that email.
+- **WS-02** Sign in with a code: when the user enters the code from the newest
+  email within 10 minutes, then they are signed in. If no account existed for
+  that email (ignoring case), one is created and the Gardens screen shows its
+  empty state (WS-10). Otherwise the Gardens screen shows the account's
+  gardens.
+- **WS-03** Email error: when the email breaks the email rule, the field shows
+  "Enter a valid email address." and no email is sent.
+- **WS-04** Code not accepted: when the code is wrong, older than 10 minutes,
+  already used, or not the newest code for that email, then the code screen
+  shows "That code is wrong or has expired." and clears the code field. The
+  message is the same in all four cases.
+- **WS-05** Too many tries: after 5 codes are not accepted for the same newest
+  code, that code stops working, even if correct, and the screen shows "Too
+  many tries. Send a new code to continue.".
+- **WS-06** New code or other email: the code screen has "Send a new code",
+  which is disabled with a countdown ("Send a new code in 30 s") for 30 seconds
+  after each email. Pressing it sends a new code and older codes stop working.
+  After 5 code emails to one address within 1 hour, it shows "Too many codes
+  sent. Try again in {n} minutes." and sends nothing. "Use a different email"
+  goes back to the sign-in screen with the email filled in.
+- **WS-07** Stay signed in: given a signed-in user, when they close and reopen
   the app (or reload the web page) within 30 days of their last use, then they
   are still signed in and see the Gardens screen.
-- **WS-07** Sign out: when the user chooses Sign out from the account menu,
+- **WS-08** Sign out: when the user chooses Sign out from the account menu,
   then the sign-in screen shows. Going back (browser back or system back) does
   not show any garden data.
-- **WS-08** Signed-out access: when a signed-out user opens any screen other
-  than sign-in or sign-up (for example a garden web address), then the sign-in
-  screen shows.
-- **WS-09** Private data: given garden G in account A, when account B opens
-  G's web address, then B sees "Garden not found." with a link to Gardens. No
-  data from G shows.
+- **WS-09** Signed-out access: when a signed-out user opens any screen other
+  than sign-in or the code screen (for example a garden web address), then the
+  sign-in screen shows.
 
 ### Gardens
 
@@ -163,6 +175,9 @@ bundle and the Lynx bundle unless it says otherwise.
   opens on top of the previous one. At 768 px and wider, the Garden screen shows
   the plots list and the selected plot's plantings side by side. The first plot
   in the list is selected when the screen opens.
+- **WS-48** Private data: given garden G in account A, when account B opens
+  G's web address, then B sees "Garden not found." with a link to Gardens. No
+  data from G shows.
 
 ### Accessibility
 
@@ -198,5 +213,5 @@ spec is `shipped`.
 - Gardens: WS-10, WS-11, WS-12, WS-13, WS-14, WS-15
 - Plots: WS-20, WS-21, WS-22, WS-23, WS-24, WS-25
 - Plantings: WS-30, WS-31, WS-32, WS-33, WS-34, WS-35
-- Across screens: WS-40, WS-41, WS-42, WS-43, WS-44, WS-45, WS-46, WS-47
+- Across screens: WS-40, WS-41, WS-42, WS-43, WS-44, WS-45, WS-46, WS-47, WS-48
 - Accessibility: WS-50, WS-51, WS-52, WS-53, WS-54, WS-55

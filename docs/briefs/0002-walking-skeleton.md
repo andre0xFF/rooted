@@ -38,12 +38,13 @@ later.
 
 The slice is successful when all of these are true:
 
-| #   | Measure                                                                                               | Target                                                                | How we measure                                     |
-| --- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------- |
-| S1  | New users go from the sign-up screen to their first saved planting without help                       | ≥ 8 of 10 test users, median ≤ 3 minutes                              | Moderated test: 5 home gardeners, 5 business users |
-| S2  | A business user finds the plantings of a named plot in a named garden, with 20 gardens in the account | ≥ 9 of 10 attempts in ≤ 20 seconds                                    | Same moderated test, seeded account                |
-| S3  | Data saved on one client (web or mobile) shows on the other client after sign-in or refresh           | 100% of the [spec](../specs/0002-walking-skeleton.md) sync tests pass | Automated tests WS-40, WS-41                       |
-| S4  | Every acceptance criterion in the spec has a passing test                                             | 100%                                                                  | `just ci` (docs-check)                             |
+| #   | Measure                                                                                                                  | Target                                                                | How we measure                                             |
+| --- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------- |
+| S1  | New users go from the sign-in screen to their first saved planting without help, including the trip to their email inbox | ≥ 8 of 10 test users, median ≤ 3 minutes                              | Moderated test: 5 home gardeners, 5 business users         |
+| S2  | A business user finds the plantings of a named plot in a named garden, with 20 gardens in the account                    | ≥ 9 of 10 attempts in ≤ 20 seconds                                    | Same moderated test, seeded account                        |
+| S3  | Data saved on one client (web or mobile) shows on the other client after sign-in or refresh                              | 100% of the [spec](../specs/0002-walking-skeleton.md) sync tests pass | Automated tests WS-40, WS-41                               |
+| S4  | Every acceptance criterion in the spec has a passing test                                                                | 100%                                                                  | `just ci` (docs-check)                                     |
+| S5  | The sign-in code email arrives after the user asks for it                                                                | ≥ 95 of 100 requests within 60 seconds                                | Timed test sign-ins to Gmail, Outlook and iCloud addresses |
 
 ## Non-goals
 
@@ -52,7 +53,9 @@ The slice is successful when all of these are true:
   free text in this slice.
 - Plot sizes, maps, layouts or photos.
 - Offline editing. The app shows a clear error when it cannot reach the server.
-- Password reset, social sign-in, email verification.
+- Passwords, and so password reset. Sign-in is by emailed code (see
+  decisions).
+- Social sign-in (Google, Apple) and phone-number (SMS) sign-in.
 - Account deletion. It is a follow-up slice that must ship before any App
   Store release (see decisions).
 - Search, sort options, filters, import or export.
@@ -77,9 +80,17 @@ Decided in review of this brief (AXFF-162):
    The empty state names examples ("Add a bed, row or greenhouse to this
    garden.") so users know what a plot is. Users name each plot as they like,
    for example "Raised bed 2".
+5. **Sign in with an emailed code, no passwords.** The user enters their email
+   and types the 6-digit code that Rooted emails them. The first sign-in with a
+   new email creates the account, so there is one flow instead of sign-up and
+   sign-in. This removes password rules, password reset and "email in use"
+   errors. It also proves the email address is real. The cost is a trip to the
+   inbox at each sign-in, so a session lasts 30 days from last use, and S5
+   sets a delivery target for the email.
 
 ## Open questions
 
-1. **Password reset.** Locked-out users have no way back in this slice. That
-   is acceptable for test users only. When does it ship? Proposed: before a
-   public beta, as its own slice.
+1. **Shared crew phones.** Anyone who can read an inbox can sign in to that
+   account. A business crew may share one company email and one login until
+   team members exist. Assumed: acceptable for this slice; the team-members
+   slice gives each person their own login.
