@@ -7,7 +7,7 @@ Write each section in plain, short sentences. Do not paste the diff.
 ## Intent
 
 Why does this PR exist? State the problem or goal in 1-3 sentences.
-Link the issue or brief: <!-- issue link -->
+Link the issue or spec: <!-- issue link -->
 
 ## Summary of changes
 

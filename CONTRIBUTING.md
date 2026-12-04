@@ -93,10 +93,10 @@ The `agent-lynx` dev dependency debugs a running Lynx page. It can inspect the U
 
 ## Make a change
 
-Every change follows the feature lifecycle in [docs/process.md](docs/process.md): brief, spec, design, build, PR review, docs sync.
+Every change follows the feature lifecycle in [docs/process.md](docs/process.md): spec, design (UI features only), build, PR review, docs sync.
 
-1. Write or find the brief in the issue.
-2. Copy [docs/specs/_template.md](docs/specs/_template.md) to `docs/specs/NNNN-name.md`. List the acceptance criteria and their test ids.
+1. Copy [docs/specs/_template.md](docs/specs/_template.md) to `docs/specs/NNNN-name.md`. Fill in why, the acceptance criteria and their test ids.
+2. For a UI-heavy feature, add `docs/design/NNNN-name.md`.
 3. For a significant design choice, add an ADR in `docs/adr/`. Add it to [docs/decisions.md](docs/decisions.md).
 4. Write the code on a branch. Start each test name with its spec test id, for example `APP-001`.
 5. Update [docs/architecture.md](docs/architecture.md) and the spec status in the same PR.
