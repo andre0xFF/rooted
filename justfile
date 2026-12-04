@@ -26,6 +26,14 @@ test:
 build-web:
     npm run build
 
+# Print the release version (or `dev`), build number and short SHA of HEAD.
+version:
+    @node scripts/version.mjs version
+
+# Tag the current main commit as the next vYYYY.M.N release (does not push).
+release:
+    @node scripts/version.mjs release
+
 # Validates internal doc links and that every spec's test ids exist in tests.
 docs-check:
     node scripts/docs-check.mjs
