@@ -15,6 +15,15 @@ check must pass and a PR is required, for everyone.
 - **Technical choice that constrains future work** (tools, structure, data, protocols): an ADR in `docs/adr/`, added to [decisions.md](decisions.md), written when the choice is made.
 - **How the system is built now**: [architecture.md](architecture.md), updated at docs sync.
 
+## Tests
+
+See [ADR 0012](adr/0012-test-strategy.md). In short:
+
+- Each acceptance criterion id is also its test id. Every test name starts with that id and its level, for example `WS-04 api: ...`. The spec's "Test ids" list names the level or levels per id.
+- Test through public boundaries (a rendered screen, an HTTP request). Fake only the ports: network, clock, storage, native host.
+- Use the lowest level that proves the criterion: unit (pure rules), component, api, then e2e. Native-only behaviour is a manual check until device tests exist.
+- No snapshot tests, no mock-heavy unit tests, no coverage-percentage gate, no flaky tests on `main`.
+
 ## Local commands
 
 `just setup`, `just lint`, `just typecheck`, `just test`, `just build-web`, `just docs-check`, and `just ci` (all of them).
