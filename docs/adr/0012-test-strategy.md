@@ -50,7 +50,8 @@ Rules:
    its level, for example `WS-04 api: wrong, expired, used and old codes get the
 same error`. The criterion id is the test id; specs do not invent a second
    id. A regression test for a bug uses the issue id (for example `AXFF-175`)
-   until the matching spec gets a criterion.
+   until the matching spec gets a criterion. A regression id is not listed
+   under a spec's "Test ids", so `docs-check` does not check it.
 2. **Test through the public boundary.** Component tests render a screen and
    act like a user. API tests send HTTP requests. Do not test private
    functions, and do not mock modules inside the app. Fakes stand in only for
@@ -62,7 +63,8 @@ same error`. The criterion id is the test id; specs do not invent a second
    no lower level can, and keep each e2e test to one journey. Target: the full
    `just ci` stays under 5 minutes.
 5. **A criterion can have tests at more than one level**, each with the same id.
-   The technical spec for a feature lists the level or levels for each id.
+   The spec's "Test ids" list gives the level or levels for each id, for
+   example `- WS-04: api, component`.
 6. **Assert what the spec says.** Copy text, counts and order in the assertion
    come from the criterion, not from the code.
 7. **No flaky tests on `main`.** A flaky test is fixed or deleted in the next

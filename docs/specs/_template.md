@@ -26,6 +26,6 @@ Give each criterion an id (for example `XXX-01`). The id is also its test id.
 
 ## Test ids
 
-Every id below must appear in a test name under `src/**/*.test.*` once the spec is `shipped`. Test levels: [ADR 0012](../adr/0012-test-strategy.md).
+Copy every id from the acceptance criteria above, one line each, with the test level or levels that prove it ([ADR 0012](../adr/0012-test-strategy.md)). Once the spec is `shipped`, `just docs-check` requires each id here to appear in a test name under `src/**/*.test.*`.
 
-- XXX-01
+- XXX-01: component, api
