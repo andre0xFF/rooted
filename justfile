@@ -1,6 +1,7 @@
 # Rooted task runner. CI only ever calls `just ci`.
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+# List all available recipes.
 default:
     @just --list
 
@@ -8,13 +9,16 @@ default:
 setup:
     npm ci
 
+# Run ESLint and check formatting with Prettier.
 lint:
     npm run lint
     npx prettier --check .
 
+# Type-check the project with tsc.
 typecheck:
     npx tsc -b
 
+# Run the test suite.
 test:
     npm test
 
