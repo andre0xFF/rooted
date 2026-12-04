@@ -20,6 +20,7 @@ function walk(dir, pred, out = []) {
 
 const mdFiles = [
   join(root, 'README.md'),
+  join(root, 'CONTRIBUTING.md'),
   ...walk(join(root, 'docs'), (p) => p.endsWith('.md')),
 ].filter(existsSync);
 
