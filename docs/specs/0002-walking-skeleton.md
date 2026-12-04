@@ -20,7 +20,7 @@ non-goals are in the brief.
 - **Garden owner**: the account that created the garden. In this slice only
   the owner can see or change a garden, its plots and its plantings. A later
   slice lets the owner share a garden with other accounts.
-- **Visibility**: who can see a garden (private, anyone with the link, public). In this slice
+- **Visibility**: who can see a garden without a role on it (private or public). In this slice
   every garden is private, and there is no setting to change it.
 - **Sign-in code**: 6 digits, sent by email. It works once, for 10 minutes, and
   only while it is the newest code for that email.

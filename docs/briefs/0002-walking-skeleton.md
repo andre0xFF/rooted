@@ -104,37 +104,36 @@ Decided in review of this brief (AXFF-162):
    slice. This slice must not make sharing harder to add: data belongs to a
    garden, and access to a garden is given per account.
 8. **Gardens have a visibility; in this slice every garden is private.**
-   Visibility decides who can _see_ a garden. Only its owner and members
-   (decision 7) can ever _change_ it, whatever the visibility. The three levels:
+   Visibility decides who can _see_ a garden without being given a role
+   (decision 7). It never lets anyone _change_ a garden. Two levels:
 
-   | Visibility           | Who can see it                                           |
-   | -------------------- | -------------------------------------------------------- |
-   | Private (default)    | The owner and the people it is shared with               |
-   | Anyone with the link | Also anyone who opens its link; not listed or searchable |
-   | Public               | Anyone; listed where Rooted shows public gardens         |
+   | Visibility        | Who can see it                                   |
+   | ----------------- | ------------------------------------------------ |
+   | Private (default) | Only the people with a role on the garden        |
+   | Public            | Anyone; listed where Rooted shows public gardens |
 
    This slice has no visibility setting: every garden is private, as WS-48
-   tests. "Anyone with the link" comes after sharing; it lets a business show a
-   client their garden without an account. "Public" waits for a feature that
-   lists public gardens (for example a community or showcase area), because it
-   needs a place to be found and a way to report bad content.
+   tests. "Public" waits for a feature that lists public gardens (for example
+   a community or showcase area), because it needs a place to be found and a
+   way to report bad content.
 
-   On a phone, a link is easy to lose. So the link-only level must meet
-   these needs when it is specified:
-   - The owner sends the link with the phone's share sheet (messages, email),
-     so it stays in that conversation, or shows it as a QR code on site.
-   - Opening the link works on any device: it opens the Rooted app if it is
-     installed, and the web version if not. Viewing needs no account.
-   - A signed-in person who opens a link garden can save it. Saved gardens
-     show in their Gardens list, marked "View only", so they never need the
-     link again.
+   There is no "anyone with the link" level. To show a garden to a client,
+   the owner invites them as a **viewer** (decision 9). The garden then shows
+   in the client's Gardens list, marked "View only", on laptop and phone, so
+   nobody has to keep a link. The client needs an account, but with emailed
+   codes (decision 5) that is one email and one code.
+
+9. **Sharing roles: owner, editor, viewer.** They arrive with the sharing
+   slice; this slice has only the owner.
+
+   | Role   | Can                                                               |
+   | ------ | ----------------------------------------------------------------- |
+   | Owner  | Everything, including rename, delete, and managing who has a role |
+   | Editor | View, and add, edit and delete plots and plantings                |
+   | Viewer | View the garden, its plots and plantings; change nothing          |
 
 ## Open questions
 
-None for this slice. For later slices:
-
-1. **Sharing roles.** Proposed: owner (everything, including delete and
-   managing who has access) and member (view and edit plots and plantings).
-2. **What a non-member sees** of a link-only or public garden. Proposed:
-   garden, plot and planting names and dates, read only; never the members'
-   emails.
+None for this slice. For later slices: what does a viewer, or anyone seeing a
+public garden, see of the people on it? Proposed: nothing; they never see the
+other people's emails.
