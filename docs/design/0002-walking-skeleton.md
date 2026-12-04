@@ -1,7 +1,6 @@
 # Design 0002: Walking skeleton flows and screens
 
-Spec: [specs/0002-walking-skeleton.md](../specs/0002-walking-skeleton.md) ·
-Brief: [briefs/0002-walking-skeleton.md](../briefs/0002-walking-skeleton.md)
+Spec: [specs/0002-walking-skeleton.md](../specs/0002-walking-skeleton.md)
 
 This document shows how the spec behaves on screen. The spec's acceptance
 criteria (`WS-xx`) are the source of truth. When this document and the spec

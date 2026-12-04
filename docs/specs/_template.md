@@ -2,7 +2,19 @@
 
 Status: draft | accepted | shipped
 
-## Problem
+## Why
+
+### Problem
+
+### Personas
+
+### Success measures
+
+### Non-goals
+
+### Product decisions
+
+Scope and behaviour choices only. Technical choices go in an ADR.
 
 ## Acceptance criteria
 
