@@ -87,10 +87,12 @@ Decided in review of this brief (AXFF-162):
    errors. It also proves the email address is real. The cost is a trip to the
    inbox at each sign-in, so a session lasts 30 days from last use, and S5
    sets a delivery target for the email.
+6. **One account per person.** An account belongs to whoever controls its
+   email inbox. Rooted does not support or design for sharing one account.
+   Until team members exist, each crew member who signs in has their own,
+   separate account, so in this slice Rui uses Rooted on his own desktop and
+   phone. Crew access to his gardens comes with the team-members slice.
 
 ## Open questions
 
-1. **Shared crew phones.** Anyone who can read an inbox can sign in to that
-   account. A business crew may share one company email and one login until
-   team members exist. Assumed: acceptable for this slice; the team-members
-   slice gives each person their own login.
+None for this slice.
