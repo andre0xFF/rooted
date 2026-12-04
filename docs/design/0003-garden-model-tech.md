@@ -2,13 +2,12 @@
 
 Status: draft
 
-Spec: [specs/0003-garden-model.md](../specs/0003-garden-model.md) · Brief,
-stories and flows: `docs/briefs/0003-garden-model*.md` and
-`docs/design/0003-garden-model.md` (PR #15) · Builds on
+Spec (why and acceptance criteria): [specs/0003-garden-model.md](../specs/0003-garden-model.md) ·
+Flows and screens: [design/0003-garden-model.md](0003-garden-model.md) · Builds on
 [technical spec 0002](0002-walking-skeleton-tech.md)
 
 Reader: the developer who builds the garden model, and the reviewer who
-checks the build against the spec. The criteria in the stories file are the
+checks the build against the spec. The criteria in the spec are the
 source of truth for behaviour. This document says how the system meets them.
 
 Decisions: [ADR 0008](../adr/0008-no-account-space-above-the-garden.md) (no
@@ -90,7 +89,7 @@ key stays secret. That service is chosen with the climate source.
 
 Status codes added: `409 not_archived` (delete before archive), `409
 has_active_plantings` (BED-020, with the list), `409 has_active_beds`
-(archiving an area that still has active beds, by the same rule as BED-020; the stories do not say this yet). A role that may
+(archiving an area that still has active beds, BED-023). A role that may
 view but not do the action gets `403 forbidden`; a garden without a role still
 gets `404` (ADR 0004).
 
@@ -170,7 +169,7 @@ for TODAY-004. SYNC-001 runs every order of each set of up to 5 actions.
 | BED-002, BED-004                                 | unit, api, component | Field rules; unique name in the garden; inline errors.                    |
 | BED-003                                          | component            | Location asked once; skip shows the banner on a plant page.               |
 | BED-010                                          | api                  | Move keeps plantings, plans and history.                                  |
-| BED-020, BED-021, BED-022                        | api, component       | `has_active_plantings`, tasks hidden, owner-only delete from the archive. |
+| BED-020, BED-021, BED-022, BED-023               | api, component       | `has_active_plantings`, tasks hidden, owner-only delete from the archive. |
 | PLT-001, PLT-002, PLT-003                        | component            | Multi-select, defaults, "Custom plant".                                   |
 | PLT-004                                          | component            | Counts user events from the bed screen to 6 saved plantings.              |
 | PLT-010, PLT-011, PLT-012, PLT-013               | unit, api            | Stage rules and plan stop in `shared/`; events stored.                    |

@@ -2,8 +2,8 @@
 
 Status: draft (Design stage, UX part)
 
-Context: [brief](../briefs/0003-garden-model.md),
-[stories](../briefs/0003-garden-model-stories.md). Criterion ids in brackets link each
+Context: [spec 0003](../specs/0003-garden-model.md) (why, terms, roles and
+acceptance criteria). The spec wins on conflict. Criterion ids in brackets link each
 flow step to its acceptance criterion.
 
 ## Navigation
@@ -15,7 +15,7 @@ Four tabs on mobile (bottom bar) and web/desktop (left rail):
 | Today   | Tasks due today and overdue, rolled up by bed or group.         |
 | Garden  | Garden screen: bed cards under area headings; groups.           |
 | Learn   | Plant library, pests, seasonal "plant now" list for the garden. |
-| Account | Reminders, location, team (R2), archived beds.                  |
+| Account | Reminders, garden location, Gardens list, sharing (R2).         |
 
 R2 adds a garden switcher above the tab content when the account has a role on
 2 or more gardens
@@ -25,7 +25,8 @@ R2 adds a garden switcher above the tab content when the account has a role on
 
 ```mermaid
 flowchart TD
-  A[Open app] --> B[Empty Garden: Add your first bed]
+  A[Sign in, new account] --> CG[Gardens, empty: Create garden WS-10]
+  CG --> B[New garden opens, empty: Add your first bed]
   B --> C[Bed form: name required, type/size/sun optional]
   C --> D{Location set?}
   D -- no --> E[Ask location once: search / use my location / skip]
@@ -38,8 +39,11 @@ flowchart TD
   J --> K[Today list shows first task when due]
 ```
 
-Criteria: BED-001, BED-002, BED-003, PLT-001, PLT-002, PLT-004, CARE-002.
-Target: SM1 (≤ 5 min for 2 beds and 6 plantings).
+Criteria: WS-10, BED-001, BED-002, BED-003, PLT-001, PLT-002, PLT-004,
+CARE-002. Target: SM1 (≤ 5 min for creating the garden, 2 beds and 6
+plantings). On later opens, an account with 1 garden opens straight into its
+Today list (spec assumption A4, which replaces the walking-skeleton assumption
+"Gardens is always the home screen").
 
 ## Flow 2: Daily care from the Today list (P1)
 
@@ -97,7 +101,7 @@ flowchart TD
 Criteria: SITE-002, TEAM-002, TEAM-003, TEAM-004, SITE-010, SITE-011, SITE-012.
 Target: SM5.
 
-## Flow 6: Archive, then delete (all roles that may)
+## Flow 6: Archive, then delete
 
 ```mermaid
 flowchart TD
@@ -105,7 +109,7 @@ flowchart TD
   A -- yes --> F[Dialog lists them: finish or move each]
   F --> A
   A -- no --> AR[Archive: bed leaves Garden and Today]
-  AR --> L[Account · Archived: bed with full history]
+  AR --> L[Archived n section at the end of the bed list: full history]
   L --> R[Restore: owner or editor]
   L --> D{Role is owner?}
   D -- no --> N[No Delete action shown]
@@ -113,8 +117,11 @@ flowchart TD
   C --> X[Deleted permanently]
 ```
 
-Criteria: BED-020, BED-021, BED-022. The same flow applies to areas, plantings
-and gardens.
+Criteria: BED-020, BED-021, BED-022, BED-023. The same flow applies to areas
+(BED-023: move or archive active beds first), plantings and gardens. Groups
+and care plans have no archive: the owner or an editor deletes them (GRP-005).
+A planting at the normal end of its season is marked finished, not archived
+(PLT-012).
 
 ## Screens (text wireframes)
 
@@ -155,6 +162,7 @@ and gardens.
 │ │ Patio pots    │  GROUPS            │
 │ │ 8 containers  │  All tomatoes (5)  │
 │ └───────────────┘                    │
+│ Archived (2)                       ⌄ │
 └──────────────────────────────────────┘
 ```
 
