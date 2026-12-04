@@ -1,6 +1,6 @@
 # 0005: Online-only sync and idempotent saves
 
-Status: accepted
+Status: accepted. Superseded in part by [ADR 0009](0009-offline-task-actions-outbox.md) (offline task actions).
 
 ## Context
 

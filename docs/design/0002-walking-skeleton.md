@@ -9,17 +9,18 @@ disagree, the spec wins and this document must be fixed.
 
 ## Screen inventory
 
-| Id  | Screen / surface              | Purpose                                       | Criteria                   |
-| --- | ----------------------------- | --------------------------------------------- | -------------------------- |
-| S1  | Sign in                       | Enter an email to get a code                  | WS-01, WS-03, WS-09        |
-| S2  | Enter code                    | Enter the emailed code; new code; other email | WS-02, WS-04, WS-05, WS-06 |
-| S3  | Gardens                       | List the account's gardens, account menu      | WS-08, WS-10, WS-13        |
-| S4  | Garden                        | List the plots of one garden                  | WS-48, WS-20, WS-23, WS-47 |
-| S5  | Plot                          | List the plantings of one plot                | WS-30, WS-33, WS-46        |
-| F1  | Garden form (create / rename) | One field: name                               | WS-11, WS-12, WS-14        |
-| F2  | Plot form (add / rename)      | One field: name                               | WS-21, WS-22, WS-24        |
-| F3  | Planting form (add / edit)    | Plant name, date planted, quantity            | WS-31, WS-32, WS-34        |
-| C1  | Delete confirmation           | Confirm deleting a garden, plot or planting   | WS-15, WS-25, WS-35        |
+| Id  | Screen / surface              | Purpose                                                   | Criteria                   |
+| --- | ----------------------------- | --------------------------------------------------------- | -------------------------- |
+| S1  | Sign in                       | Enter an email to get a code                              | WS-01, WS-03, WS-09        |
+| S2  | Enter code                    | Enter the emailed code; new code; other email             | WS-02, WS-04, WS-05, WS-06 |
+| S3  | Gardens                       | List the account's gardens, account menu                  | WS-08, WS-10, WS-13        |
+| S4  | Garden                        | List the beds of one garden                               | WS-48, WS-20, WS-23, WS-47 |
+| S5  | Bed                           | List the plantings of one bed                             | WS-30, WS-33, WS-46        |
+| F1  | Garden form (create / rename) | One field: name                                           | WS-11, WS-12, WS-14        |
+| F2  | Bed form (add / rename)       | One field: name                                           | WS-21, WS-22, WS-24        |
+| F3  | Planting form (add / edit)    | Plant name, date planted, quantity                        | WS-31, WS-32, WS-34        |
+| A1  | Archived section              | Restore or delete archived items at the end of S3, S4, S5 | WS-15, WS-25, WS-35        |
+| C1  | Delete confirmation           | Confirm deleting an archived garden, bed or planting      | WS-15, WS-25, WS-35        |
 
 Every list screen (S3, S4, S5) has four states: **loading** (WS-42), **error**
 (WS-43), **empty** (WS-10, WS-20, WS-30) and **filled**. Every form and
@@ -42,30 +43,33 @@ flowchart TD
   S2 -- "code not accepted / send a new code" --> S2
   S2 -- "use a different email" --> S1
   G0 -- "Create garden" --> F1[F1 Garden form]
-  F1 -- saved --> P0[S4 Garden: no plots]
-  P0 -- "Add plot" --> F2[F2 Plot form]
-  F2 -- saved --> P1[S4 Garden: plot list]
-  P1 -- "select plot" --> L0[S5 Plot: nothing planted]
+  F1 -- saved --> P0[S4 Garden: no beds]
+  P0 -- "Add bed" --> F2[F2 Bed form]
+  F2 -- saved --> P1[S4 Garden: bed list]
+  P1 -- "select bed" --> L0[S5 Bed: nothing planted]
   L0 -- "Add planting" --> F3[F3 Planting form]
-  F3 -- saved --> L1[S5 Plot: plantings list]
+  F3 -- saved --> L1[S5 Bed: plantings list]
 ```
 
 There is no separate sign-up. A new email and a known email go through the same
 two screens; the first accepted code creates the account. The shortest path is
 7 screens and 5 submits plus one trip to the email inbox: email, code, create
-garden, add plot, open plot, add planting.
+garden, add bed, open bed, add planting.
 
-### Returning user: find what is in a plot (success measure S2)
+### Returning user: find what is in a bed (success measure S2)
 
 ```mermaid
 flowchart LR
-  A[Open app] --> G[S3 Gardens] -- "select garden" --> P[S4 Garden] -- "select plot" --> L[S5 Plot]
+  A[Open app] --> G[S3 Gardens] -- "select garden" --> P[S4 Garden] -- "select bed" --> L[S5 Bed]
 ```
 
-On wide windows (≥ 768 px), S4 and S5 share one screen. Selecting a plot
+On wide windows (≥ 768 px), S4 and S5 share one screen. Selecting a bed
 changes the right pane and does not navigate (WS-47).
 
-### Edit and delete (any garden, plot or planting)
+### Edit, archive and delete (any garden, bed or planting)
+
+Delete rule: archive first, then delete only from the archive. Only the owner
+deletes (brief 0003, BED-022).
 
 ```mermaid
 flowchart TD
@@ -73,9 +77,12 @@ flowchart TD
   M -- "Rename / Edit" --> F[F1 / F2 / F3 prefilled]
   F -- saved --> X
   F -- Cancel --> X
-  M -- Delete --> C[C1 Delete confirmation]
-  C -- Cancel --> X
-  C -- Delete --> Y[Item removed; garden delete returns to S3, plot delete returns to S4]
+  M -- Archive --> AR[Item moves to the Archived section; garden archive returns to S3, bed archive returns to S4]
+  AR --> A1[A1 Archived section at the end of the list]
+  A1 -- Restore --> X
+  A1 -- "Delete… (owner)" --> C[C1 Delete confirmation]
+  C -- Cancel --> A1
+  C -- Delete --> Y[Item and its contents removed]
 ```
 
 ### Saving and errors (all forms and confirmations)
@@ -159,13 +166,13 @@ menu, `‹` is back.
 │ Gardens               [ ☰ ]  │   │ Gardens               [ ☰ ]  │
 │──────────────────────────────│   │──────────────────────────────│
 │                              │   │ Back garden                › │
-│        No gardens yet        │   │ 4 plots                      │
+│        No gardens yet        │   │ 4 beds                       │
 │                              │   │──────────────────────────────│
 │  Add your first garden to    │   │ Silva residence            › │
-│  start recording what you    │   │ 2 plots                      │
+│  start recording what you    │   │ 2 beds                       │
 │  plant.                      │   │──────────────────────────────│
 │                              │   │ Sousa house                › │
-│     [ Create garden ]        │   │ 0 plots                      │
+│     [ Create garden ]        │   │ 0 beds                       │
 │                              │   │──────────────────────────────│
 │                              │   │                              │
 │                              │   │ [ + Create garden ]          │
@@ -177,7 +184,7 @@ menu, `‹` is back.
   email and "Sign out" (WS-08).
 - In the filled state, "Create garden" stays at the end of the list. It is not a
   floating button, so it never covers the last row.
-- Garden options (rename, delete) are on S4, not on the rows. This keeps rows
+- Garden options (rename, archive) are on S4, not on the rows. This keeps rows
   as single, large tap targets.
 
 ### S4 Garden
@@ -188,22 +195,22 @@ menu, `‹` is back.
 │ Silva residence        [ ⋯ ] │   │ Silva residence        [ ⋯ ] │
 │──────────────────────────────│   │──────────────────────────────│
 │                              │   │ Front bed                  › │
-│         No plots yet         │   │ 3 plantings                  │
+│         No beds yet          │   │ 3 plantings                  │
 │                              │   │──────────────────────────────│
-│  Add a bed, row or           │   │ Greenhouse                 › │
-│  greenhouse to this garden.  │   │ 0 plantings                  │
-│                              │   │──────────────────────────────│
-│        [ Add plot ]          │   │                              │
-│                              │   │ [ + Add plot ]               │
+│  A bed can be a raised bed,  │   │ Greenhouse                 › │
+│  a row, a greenhouse bench   │   │ 0 plantings                  │
+│  or a group of pots.         │   │──────────────────────────────│
+│        [ Add bed ]           │   │                              │
+│                              │   │ [ + Add bed ]                │
 └──────────────────────────────┘   └──────────────────────────────┘
           empty (WS-20)                    filled (WS-23)
 ```
 
-- `⋯` "Garden options": "Rename garden", "Delete garden".
+- `⋯` "Garden options": "Rename garden", "Archive garden".
 - Garden not found (WS-48): the body shows "Garden not found." and a "Go to
   Gardens" link. No options button.
 
-### S5 Plot
+### S5 Bed
 
 ```text
 ┌──────────────────────────────┐   ┌──────────────────────────────┐
@@ -226,8 +233,8 @@ menu, `‹` is back.
 
 - The back link is the garden name. This answers "which Front bed?" for a
   business with many gardens (WS-46).
-- Header `⋯` "Plot options": "Rename plot", "Delete plot".
-- Row `⋯` "Options for {plant name}": "Edit", "Delete". Selecting the row
+- Header `⋯` "Bed options": "Rename bed", "Archive bed".
+- Row `⋯` "Options for {plant name}": "Edit", "Archive". Selecting the row
   itself also opens Edit.
 
 ### Forms F1, F2, F3
@@ -255,7 +262,7 @@ content and moves up with the keyboard.
 | Form | Create title / button           | Edit title / button      |
 | ---- | ------------------------------- | ------------------------ |
 | F1   | "New garden" / "Create garden"  | "Rename garden" / "Save" |
-| F2   | "New plot" / "Add plot"         | "Rename plot" / "Save"   |
+| F2   | "New bed" / "Add bed"           | "Rename bed" / "Save"    |
 | F3   | "Add planting" / "Add planting" | "Edit planting" / "Save" |
 
 - Saving (WS-45): the button shows "Saving…" and is disabled. Fields are read
@@ -266,13 +273,34 @@ content and moves up with the keyboard.
 - Date planted uses the platform date picker. Typing a date is also allowed on
   web. Quantity opens a numeric keyboard.
 
+### A1 Archived section
+
+At the end of each list (S3, S4, S5), after the add button. It shows only when
+at least one item is archived.
+
+```text
+│──────────────────────────────│
+│ Archived (2)               ⌄ │
+│──────────────────────────────│
+│ Old greenhouse               │
+│ [ Restore ] [ Delete… ]      │
+│──────────────────────────────│
+```
+
+- The section starts collapsed. Its header is a button with the label
+  "Archived, 2 items, collapsed" or "expanded".
+- Archived rows show only the name (plant name and date for a planting). They
+  do not open the item.
+- "Delete…" opens C1. Only the owner sees it.
+- Archive has no confirmation: it deletes nothing and Restore undoes it.
+
 ### C1 Delete confirmation
 
 ```text
 ┌──────────────────────────────┐
 │ Delete "Silva residence"?    │
 │                              │
-│ This also deletes 2 plots    │
+│ This also deletes 2 beds     │
 │ and 5 plantings. You can't   │
 │ undo this.                   │
 │                              │
@@ -280,13 +308,13 @@ content and moves up with the keyboard.
 └──────────────────────────────┘
 ```
 
-| Item     | Title                    | Body                                                                |
-| -------- | ------------------------ | ------------------------------------------------------------------- |
-| Garden   | Delete "{garden}"?       | This also deletes {n} plots and {m} plantings. You can't undo this. |
-| Plot     | Delete "{plot}"?         | This also deletes {m} plantings. You can't undo this.               |
-| Planting | Delete {plant} ({date})? | You can't undo this.                                                |
+| Item     | Title                    | Body                                                               |
+| -------- | ------------------------ | ------------------------------------------------------------------ |
+| Garden   | Delete "{garden}"?       | This also deletes {n} beds and {m} plantings. You can't undo this. |
+| Bed      | Delete "{bed}"?          | This also deletes {m} plantings. You can't undo this.              |
+| Planting | Delete {plant} ({date})? | You can't undo this.                                               |
 
-- When a count is 0, leave out that part ("This also deletes 2 plots." or only
+- When a count is 0, leave out that part ("This also deletes 2 beds." or only
   "You can't undo this.").
 - "Delete" is the destructive button. It shows as destructive with text, not
   only color. Initial focus goes on "Cancel".
@@ -299,8 +327,8 @@ content and moves up with the keyboard.
 │ Silva residence        [ ⋯ ] │   │ Silva residence        [ ⋯ ] │
 │──────────────────────────────│   │──────────────────────────────│
 │                              │   │                              │
-│            ◌                 │   │  ⚠ Couldn't load plots.      │
-│       Loading plots…         │   │  Check your connection and   │
+│            ◌                 │   │  ⚠ Couldn't load beds.       │
+│       Loading beds…          │   │  Check your connection and   │
 │                              │   │  try again.                  │
 │                              │   │                              │
 │                              │   │       [ Try again ]          │
@@ -332,26 +360,26 @@ and S2 and 720 px wide for S3. S4 and S5 merge into one two-pane screen
 │ Greenhouse                │                                            │
 │ 0 plantings               │ [ + Add planting ]                         │
 │───────────────────────────│                                            │
-│ [ + Add plot ]            │                                            │
+│ [ + Add bed ]             │                                            │
 └───────────────────────────┴────────────────────────────────────────────┘
-        plots pane (1/3)                 plantings pane (2/3)
+        beds pane (1/3)                 plantings pane (2/3)
 ```
 
-- The selected plot has a bar marker and bold text, and is exposed as
+- The selected bed has a bar marker and bold text, and is exposed as
   "selected" to screen readers. It is not shown by color only.
-- The first plot is selected when the screen opens. With no plots, the left
+- The first bed is selected when the screen opens. With no beds, the left
   pane shows the S4 empty state and the right pane is empty.
 - Each pane has its own loading and error state. A plantings load error does
-  not hide the plots list.
+  not hide the beds list.
 - When the window gets narrower than 768 px, the layout changes to the mobile
-  stack and keeps the selected plot open as S5.
+  stack and keeps the selected bed open as S5.
 
 ## Accessibility notes
 
 These notes support WS-50 to WS-55.
 
 - **Order**: screen reader and keyboard order is header, then list, then the
-  add button. In two-pane, the plots pane comes before the plantings pane.
+  add button. In two-pane, the beds pane comes before the plantings pane.
 - **Headings**: each screen title is a level-1 heading. Pane titles in two-pane
   are level-2.
 - **Rows**: a list row reads as "{name}, {count}" or "{plant}, planted {date},
@@ -382,7 +410,7 @@ values must meet WS-52.
   rule for everyone is simpler, and the cost is one tap for home gardeners.
 - After "Create garden" the new garden opens. This shortens the first-run path
   (S1).
-- A garden or plot can be renamed. Typos are common, and delete-and-recreate
+- A garden or bed can be renamed. Typos are common, and delete-and-recreate
   would lose the plantings.
 - A date planted in the future is allowed. Some growers record planned
   plantings.
