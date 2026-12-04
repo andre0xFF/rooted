@@ -28,7 +28,7 @@ maintains 20–40 client gardens. He keeps a record per site on a desktop in the
 office. His crew records work on phones on site. His goal is to know, for each
 client garden, what is planted in each bed. His constraints are many gardens
 with similar plot names ("Front bed"), names that must be clear at a glance,
-and patchy mobile data on site.
+and a phone signal on site that is usually, but not always, good.
 
 Both personas use the same flows in this slice. A business models each client
 site as one garden. Business-only features (clients, jobs, team members) come
@@ -52,26 +52,34 @@ The slice is successful when all of these are true:
   free text in this slice.
 - Plot sizes, maps, layouts or photos.
 - Offline editing. The app shows a clear error when it cannot reach the server.
-- Password reset, social sign-in, email verification, account deletion (see
-  open questions).
+- Password reset, social sign-in, email verification.
+- Account deletion. It is a follow-up slice that must ship before any App
+  Store release (see decisions).
 - Search, sort options, filters, import or export.
 - Native app store release. The mobile target is the Lynx bundle in a host app.
 
+## Decisions
+
+Decided in review of this brief (AXFF-162):
+
+1. **Account deletion is a follow-up slice.** A user must be able to delete
+   their own account, and all its gardens, plots and plantings, from inside the
+   app. Apple requires this for any app that lets users sign up. It is not
+   needed to prove the architecture, so it ships as its own small slice before
+   any App Store release.
+2. **No account types.** Home gardeners and businesses use the same kind of
+   account. We revisit this only when a slice needs company or team data.
+3. **Online only.** We expect crews to have signal most of the time, so
+   offline editing stays out. If tests or support show crews often lose
+   signal, we raise it as a new slice.
+4. **The UI says "plot".** A plot is any named growing area: a bed, a row, a
+   greenhouse or a group of pots. "Bed" is too narrow for greenhouses and pots.
+   The empty state names examples ("Add a bed, row or greenhouse to this
+   garden.") so users know what a plot is. Users name each plot as they like,
+   for example "Raised bed 2".
+
 ## Open questions
 
-1. **Account deletion.** Apple requires in-app account deletion for apps that
-   offer sign-up. Do we add it before any store release? Proposed: yes, as its
-   own small slice. It does not block this one.
-2. **Password reset.** Locked-out users have no way back in this slice. That
-   is acceptable for test users only. It must ship before a public beta.
-3. **Business accounts.** Do businesses need a different account type later
-   (company name, team members)? Assumed: no account type now; we add it in the
-   clients/jobs slice.
-4. **Offline use on site.** Rui's crew has patchy data. Offline editing is
-   probably the first follow-up for businesses. We need research on how often
-   crews have no signal.
-5. **"Plot" or "bed" in the UI.** Many home gardeners say "bed". In the UK,
-   "plot" can also mean a whole allotment, which is closer to our "garden".
-   Assumed: the UI says "plot" and the empty state names examples ("a bed, row
-   or greenhouse"). The S1 test checks whether users understand it; if 3 or
-   more of 10 hesitate, we change the label.
+1. **Password reset.** Locked-out users have no way back in this slice. That
+   is acceptable for test users only. When does it ship? Proposed: before a
+   public beta, as its own slice.
