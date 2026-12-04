@@ -3,7 +3,8 @@
 Status: draft
 
 Brief: [briefs/0002-walking-skeleton.md](../briefs/0002-walking-skeleton.md) ·
-Flows and screens: [design/0002-walking-skeleton.md](../design/0002-walking-skeleton.md)
+Flows and screens: [design/0002-walking-skeleton.md](../design/0002-walking-skeleton.md) ·
+Technical spec: [design/0002-walking-skeleton-tech.md](../design/0002-walking-skeleton-tech.md)
 
 ## Problem
 
@@ -205,8 +206,9 @@ bundle and the Lynx bundle unless it says otherwise.
 
 Flows, screens, states and copy are in
 [design/0002-walking-skeleton.md](../design/0002-walking-skeleton.md).
-Technical choices (auth method, storage, sync, routing) belong to the
-technical spec.
+Technical choices (auth method, storage, sync, routing) and the test level
+for each criterion are in the
+[technical spec](../design/0002-walking-skeleton-tech.md).
 
 ## Test ids
 
