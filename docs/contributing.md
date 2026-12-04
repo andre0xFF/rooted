@@ -32,13 +32,13 @@ Run `just ci` before you open a PR.
 
 Status: supported.
 
-1. Run `npm run dev`. This starts the dev server.
-2. Open the web bundle in a desktop browser. The `web` environment is the bundle that the browser renders with Lynx web-core.
-3. To test a production build, run `just build-web`. Then run `npm run preview`.
+1. Run `npm run dev`. This starts the dev server on port 3000. The server prints the host address.
+2. Open `http://<host>:3000/__web_preview?casename=main.web.bundle` in a desktop browser. The `web` environment is the bundle that the browser renders with Lynx web-core.
+3. The raw bundles are at `http://<host>:3000/main.web.bundle` and `http://<host>:3000/main.lynx.bundle`. The URL `/` returns "not found".
 
-Open question: the exact URL and the page that shows the web bundle are not documented in the repository. The dev server prints them when it starts. Verify it and update this page.
+`npm run preview` serves only the production bundles: `/main.web.bundle` and `/main.lynx.bundle`. It has no browser page. Do not use it to test the app in a browser.
 
-Open question: the repository has no desktop shell. Test desktop in a desktop browser.
+The repository has no desktop shell. Test desktop in a desktop browser.
 
 ### Android
 
@@ -48,6 +48,7 @@ Status: partly supported. A native build is not set up.
 - The repository has no Lynx host app and no Android SDK setup.
 - `just build-web` builds the `lynx` bundle. The file is `dist/main.lynx.bundle`.
 - The dev server config (`lynx.config.ts`) adds a QR code. The QR code opens the bundle in Lynx Explorer, a Lynx test app. Run `npm run dev` to get the QR code.
+- The QR code shows only in an interactive terminal. Otherwise, use `http://<host>:3000/main.lynx.bundle?fullscreen=true`. The device must be on the same network as the development machine.
 
 Open question: the repository does not document how to install Lynx Explorer on an Android device or emulator. Nobody verified the Lynx Explorer flow for this project.
 
@@ -61,12 +62,15 @@ Status: partly supported. A native build is not set up.
 
 Open question: the repository does not document how to install Lynx Explorer on an iOS device or simulator. Nobody verified the Lynx Explorer flow for this project.
 
+### Reference
+
+The Lynx quick start is the upstream reference for Lynx Explorer: <https://lynxjs.org/guide/start/quick-start>. Nobody verified it for this project.
+
 ### Debug a running page
 
 The `agent-lynx` dev dependency debugs a running Lynx page. It can inspect the UI, read logs and interact with elements. See [AGENTS.md](../AGENTS.md) for the reference.
 
 ### Open questions
 
-- Which URL shows the web bundle during `npm run dev`?
 - Which steps install and use Lynx Explorer on Android and iOS?
 - When will the host app and the `build-android` and `build-ios` recipes exist? Update this page when they do.
