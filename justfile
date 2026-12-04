@@ -8,13 +8,16 @@ default:
 setup:
     npm ci
 
+# Run ESLint and check formatting with Prettier.
 lint:
     npm run lint
     npx prettier --check .
 
+# Type-check the project with tsc.
 typecheck:
     npx tsc -b
 
+# Run the test suite.
 test:
     npm test
 
