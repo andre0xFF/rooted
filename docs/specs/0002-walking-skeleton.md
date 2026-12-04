@@ -16,8 +16,10 @@ non-goals are in the brief.
 
 - **Account**: one person, identified by their email address. There are no
   passwords: the person signs in with a one-time code that Rooted sends to that
-  email. The first successful sign-in with a new email creates the account. All
-  data belongs to exactly one account. No other account can see it.
+  email. The first successful sign-in with a new email creates the account.
+- **Garden owner**: the account that created the garden. In this slice only
+  the owner can see or change a garden, its plots and its plantings. A later
+  slice lets the owner share a garden with other accounts.
 - **Sign-in code**: 6 digits, sent by email. It works once, for 10 minutes, and
   only while it is the newest code for that email.
 - **Garden**: a named place that the account manages. A home gardener usually
@@ -175,7 +177,7 @@ bundle and the Lynx bundle unless it says otherwise.
   opens on top of the previous one. At 768 px and wider, the Garden screen shows
   the plots list and the selected plot's plantings side by side. The first plot
   in the list is selected when the screen opens.
-- **WS-48** Private data: given garden G in account A, when account B opens
+- **WS-48** Private data: given garden G owned by account A, when account B opens
   G's web address, then B sees "Garden not found." with a link to Gardens. No
   data from G shows.
 

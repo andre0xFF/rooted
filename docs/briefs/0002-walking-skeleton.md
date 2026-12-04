@@ -31,8 +31,8 @@ with similar plot names ("Front bed"), names that must be clear at a glance,
 and a phone signal on site that is usually, but not always, good.
 
 Both personas use the same flows in this slice. A business models each client
-site as one garden. Business-only features (clients, jobs, team members) come
-later.
+site as one garden. Garden sharing (decision 7) and business-only features
+(clients, jobs) come later.
 
 ## Success measures
 
@@ -48,7 +48,8 @@ The slice is successful when all of these are true:
 
 ## Non-goals
 
-- Tasks, inventory, harvests, clients, jobs, team members or shared accounts.
+- Tasks, inventory, harvests, clients or jobs.
+- Sharing a garden with other users. It is the next slice (decision 7).
 - All knowledge content: plant database, pests, seasonal guidance. A plant is
   free text in this slice.
 - Plot sizes, maps, layouts or photos.
@@ -71,7 +72,8 @@ Decided in review of this brief (AXFF-162):
    needed to prove the architecture, so it ships as its own small slice before
    any App Store release.
 2. **No account types.** Home gardeners and businesses use the same kind of
-   account. We revisit this only when a slice needs company or team data.
+   account. Working together happens by sharing gardens (decision 7), not
+   through company or team accounts.
 3. **Online only.** We expect crews to have signal most of the time, so
    offline editing stays out. If tests or support show crews often lose
    signal, we raise it as a new slice.
@@ -89,10 +91,20 @@ Decided in review of this brief (AXFF-162):
    sets a delivery target for the email.
 6. **One account per person.** An account belongs to whoever controls its
    email inbox. Rooted does not support or design for sharing one account.
-   Until team members exist, each crew member who signs in has their own,
-   separate account, so in this slice Rui uses Rooted on his own desktop and
-   phone. Crew access to his gardens comes with the team-members slice.
+   Each crew member has their own account. In this slice Rui uses Rooted on
+   his own desktop and phone; his crew get access when he shares a garden
+   with them (decision 7).
+7. **People work together by sharing a garden.** A garden can be viewed and
+   managed by more than one account. This covers a household that gardens
+   together and a business crew that works on client sites, without company
+   or team accounts. The account that creates a garden is its owner. In this
+   slice only the owner can see or change a garden, and there is no sharing
+   screen. Sharing (inviting by email, roles, removing access) is the next
+   slice. This slice must not make sharing harder to add: data belongs to a
+   garden, and access to a garden is given per account.
 
 ## Open questions
 
-None for this slice.
+None for this slice. For the garden-sharing slice: which roles do we need?
+Proposed: owner (everything, including delete and managing who has access)
+and member (view and edit plots and plantings).
