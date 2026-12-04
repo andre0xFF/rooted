@@ -1,5 +1,7 @@
 // Validates (1) internal markdown links resolve, (2) every spec lists test ids
-// under a "## Test ids" heading and each id appears in a test file under src/.
+// under a "## Test ids" heading, and (3) for a spec with `Status: shipped`, each
+// id appears in a test file under src/. Draft and accepted specs describe work
+// that is not built yet, so their ids only have to be listed.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 
@@ -18,6 +20,7 @@ function walk(dir, pred, out = []) {
 
 const mdFiles = [
   join(root, 'README.md'),
+  join(root, 'CONTRIBUTING.md'),
   ...walk(join(root, 'docs'), (p) => p.endsWith('.md')),
 ].filter(existsSync);
 
@@ -50,6 +53,10 @@ for (const file of specs) {
   const ids = [...body.matchAll(/\b[A-Z]{2,}-\d+\b/g)].map((m) => m[0]);
   const rel = relative(root, file);
   if (ids.length === 0) errors.push(`${rel}: no test ids under "## Test ids"`);
+  const status = /^Status:\s*(\w+)/m.exec(text)?.[1];
+  if (!['draft', 'accepted', 'shipped'].includes(status))
+    errors.push(`${rel}: "Status:" must be draft, accepted or shipped`);
+  if (status !== 'shipped') continue;
   for (const id of new Set(ids)) {
     if (!testText.includes(id))
       errors.push(`${rel}: test id ${id} not found in src/**/*.test.*`);
