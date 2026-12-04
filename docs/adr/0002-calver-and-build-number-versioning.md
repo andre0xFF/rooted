@@ -1,6 +1,6 @@
 # 0002: Calendar versions for releases, commit-count build numbers for every build
 
-Status: proposed
+Status: accepted
 
 ## Context
 
