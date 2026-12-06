@@ -1,4 +1,4 @@
-# 0002: TypeScript API server with PostgreSQL
+# 0007: TypeScript API server with PostgreSQL
 
 Status: accepted
 

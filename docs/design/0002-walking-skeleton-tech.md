@@ -3,7 +3,6 @@
 Status: draft
 
 Spec: [specs/0002-walking-skeleton.md](../specs/0002-walking-skeleton.md) ·
-Brief: [briefs/0002-walking-skeleton.md](../briefs/0002-walking-skeleton.md) ·
 Flows and screens: [design/0002-walking-skeleton.md](0002-walking-skeleton.md)
 
 Reader: the developer who builds the walking skeleton, and the reviewer who
@@ -12,12 +11,12 @@ are the source of truth for behaviour. This document says how the system meets
 them. When the two disagree, the spec wins and this document must be fixed.
 
 Decisions with real alternatives are in ADRs:
-[0002](../adr/0002-typescript-api-and-postgres.md) backend and storage,
+[0007](../adr/0007-typescript-api-and-postgres.md) backend and storage,
 [0003](../adr/0003-email-code-sign-in-and-sessions.md) sign-in and sessions,
 [0004](../adr/0004-garden-membership-access-control.md) data ownership and access,
 [0005](../adr/0005-online-only-sync-and-idempotent-saves.md) sync and duplicate-safe saves,
-[0006](../adr/0006-host-bridge-and-in-app-router.md) client platform bridge and routing,
-[0007](../adr/0007-test-levels-and-web-e2e.md) test levels.
+[0006](../adr/0006-host-bridge-and-in-app-router.md) client platform bridge and routing.
+Test levels follow [ADR 0012](../adr/0012-test-strategy.md).
 
 ## 1. System overview
 
@@ -42,8 +41,8 @@ flowchart LR
   bundle and the JSON API under `/api`. The web client is same-origin with the
   API, so it needs no CORS.
 - **The server is the only source of truth.** Clients hold no durable data
-  except the session token on native (§4.5). There is no offline mode (brief
-  decision 3).
+  except the session token on native (§4.5). There is no offline mode (spec
+  product decision 3).
 - **Shared rules.** Field rules, error texts, sort order and route parsing live
   in `shared/`, a pure TypeScript folder with no platform imports. The client
   uses them for instant feedback. The server uses them as the authority.
@@ -151,7 +150,7 @@ Constraints and indexes:
 - Names and plant names are stored trimmed. Length limits are enforced by the
   shared rules and by `check` constraints.
 - No column for visibility yet. Every garden is private in this slice
-  (decision 8). Visibility arrives as a `gardens.visibility` column and one
+  (spec product decision 8). Visibility arrives as a `gardens.visibility` column and one
   extra clause in `authorize` (§5); nothing else changes.
 
 `plantings.garden_id` and `gardens.owner_account_id` are deliberate copies.
@@ -248,7 +247,7 @@ alternatives.
   first thing in the plain-text part, so phone notifications show it and iOS
   and Android one-time-code autofill can pick it up.
 - **S5** (≥ 95 of 100 within 60 s) is not provable in CI. It is measured by the
-  timed test sign-ins the brief describes, against the deployed server. The
+  timed test sign-ins the spec describes, against the deployed server. The
   server logs `code_sent` with the provider's message id so each test sign-in
   can be traced in Postmark's activity log.
 
@@ -505,7 +504,7 @@ The Garden route renders either S4 alone (stack) or S4 and S5 side by side
 
 ## 9. Test levels and the criteria map
 
-See [ADR 0007](../adr/0007-test-levels-and-web-e2e.md). Four levels:
+Levels as defined in [ADR 0012](../adr/0012-test-strategy.md). The spec's "Test ids" list repeats the level(s) per id. Four automated levels plus `manual`:
 
 | Level         | What runs                                                                                                         | Where                        | Runner                        |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------- | ----------------------------- |

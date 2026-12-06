@@ -5,7 +5,7 @@ Status: accepted
 ## Context
 
 Data saved on one client must show on the other after sign-in or refresh
-(WS-40, WS-41). Offline editing is out (brief decision 3). A double press or a
+(WS-40, WS-41). Offline editing is out (spec 0002, product decision 3). A double press or a
 retry after a failed save must not create two items (WS-45).
 
 ## Options

@@ -4,7 +4,7 @@ Status: accepted
 
 ## Context
 
-Brief decision 5: no passwords; the user signs in with a 6-digit code sent by
+Spec 0002, product decision 5: no passwords; the user signs in with a 6-digit code sent by
 email, and the first sign-in creates the account. A session lasts 30 days
 from last use (WS-07). Sign-out must end it (WS-08). The web bundle runs in a
 browser; the Lynx bundle runs in a native host app whose `fetch` has no

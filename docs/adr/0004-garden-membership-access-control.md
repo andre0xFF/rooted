@@ -4,7 +4,7 @@ Status: accepted
 
 ## Context
 
-This slice has one user per garden, but brief decisions 7–9 fix what comes
+This slice has one user per garden, but spec 0002 product decisions 7–9 fix what comes
 next: a garden is shared with other accounts as owner, editor or viewer, and a
 garden can later be public. The walking skeleton must not make those harder.
 WS-48 requires that another account cannot see a garden, or learn it exists.

@@ -1,6 +1,7 @@
 # Rooted task runner. CI only ever calls `just ci`.
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+# List all available recipes.
 default:
     @just --list
 
@@ -8,19 +9,30 @@ default:
 setup:
     npm ci
 
+# Run ESLint and check formatting with Prettier.
 lint:
     npm run lint
     npx prettier --check .
 
+# Type-check the project with tsc.
 typecheck:
     npx tsc -b
 
+# Run the test suite.
 test:
     npm test
 
 # Builds both the `web` and `lynx` (Android/iOS bundle) environments.
 build-web:
     npm run build
+
+# Print the release version (or `dev`), build number and short SHA of HEAD.
+version:
+    @node scripts/version.mjs version
+
+# Tag the current main commit as the next vYYYY.M.N release (does not push).
+release:
+    @node scripts/version.mjs release
 
 # Validates internal doc links and that every spec's test ids exist in tests.
 docs-check:
