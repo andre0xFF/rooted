@@ -13,6 +13,7 @@ check must pass and a PR is required, for everyone.
 
 - **Product or scope choice** (who, what is in or out, how it behaves): the spec's _Product decisions_.
 - **Technical choice that constrains future work** (tools, structure, data, protocols): an ADR in `docs/adr/`, added to [decisions.md](decisions.md), written when the choice is made.
+- **How a feature will be built** (components, data model, API, the test level per criterion): a technical spec `docs/design/NNNN-name-tech.md`, written after the spec. Its significant choices are ADRs.
 - **How the system is built now**: [architecture.md](architecture.md), updated at docs sync.
 
 ## Tests

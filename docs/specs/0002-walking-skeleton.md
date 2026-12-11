@@ -2,7 +2,8 @@
 
 Status: draft
 
-Flows and screens: [design/0002-walking-skeleton.md](../design/0002-walking-skeleton.md)
+Flows and screens: [design/0002-walking-skeleton.md](../design/0002-walking-skeleton.md) ·
+Technical spec: [design/0002-walking-skeleton-tech.md](../design/0002-walking-skeleton-tech.md)
 
 ## Why
 
@@ -337,17 +338,52 @@ bundle and the Lynx bundle unless it says otherwise.
 
 Flows, screens, states and copy are in
 [design/0002-walking-skeleton.md](../design/0002-walking-skeleton.md).
-Technical choices (auth method, storage, sync, routing) belong to the
-technical spec.
+Technical choices (auth method, storage, sync, routing) are in the
+[technical spec](../design/0002-walking-skeleton-tech.md).
 
 ## Test ids
 
-Every id below must appear in a test name under `src/**/*.test.*` once this
-spec is `shipped`.
+Each id with the test level or levels that prove it ([ADR 0012](../adr/0012-test-strategy.md)); the [technical spec](../design/0002-walking-skeleton-tech.md#9-test-levels-and-the-criteria-map) says what each test checks. Once this spec is `shipped`, every id below must appear in a test name. `manual` is a Lynx Explorer check on a device, done before the spec is set to `shipped`.
 
-- Account: WS-01, WS-02, WS-03, WS-04, WS-05, WS-06, WS-07, WS-08, WS-09
-- Gardens: WS-10, WS-11, WS-12, WS-13, WS-14, WS-15
-- Plots: WS-20, WS-21, WS-22, WS-23, WS-24, WS-25
-- Plantings: WS-30, WS-31, WS-32, WS-33, WS-34, WS-35
-- Across screens: WS-40, WS-41, WS-42, WS-43, WS-44, WS-45, WS-46, WS-47, WS-48
-- Accessibility: WS-50, WS-51, WS-52, WS-53, WS-54, WS-55
+- WS-01: api, component
+- WS-02: api, e2e
+- WS-03: unit, component
+- WS-04: api, component
+- WS-05: api, component
+- WS-06: api, component
+- WS-07: api, e2e, manual
+- WS-08: e2e, component
+- WS-09: unit, e2e
+- WS-10: component
+- WS-11: api, component
+- WS-12: unit, api, component
+- WS-13: api, component
+- WS-14: api, component
+- WS-15: api, component
+- WS-20: component
+- WS-21: api, component
+- WS-22: unit, api, component
+- WS-23: api, component
+- WS-24: api, component
+- WS-25: api, component
+- WS-30: component
+- WS-31: unit, api, component
+- WS-32: unit, component
+- WS-33: unit, component
+- WS-34: api, component
+- WS-35: api, component
+- WS-40: api, e2e, manual
+- WS-41: e2e
+- WS-42: unit, component
+- WS-43: unit, component
+- WS-44: component
+- WS-45: api, component
+- WS-46: component, e2e, manual
+- WS-47: component, e2e, manual
+- WS-48: api, e2e
+- WS-50: component, manual
+- WS-51: unit, component, manual
+- WS-52: unit
+- WS-53: e2e
+- WS-54: component, e2e
+- WS-55: e2e, manual
