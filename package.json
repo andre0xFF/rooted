@@ -11,7 +11,7 @@
     "test": "rstest run"
   },
   "dependencies": {
-    "@lynx-js/react": "^0.129.3"
+    "@lynx-js/react": "^0.129.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
