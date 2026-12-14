@@ -39,3 +39,28 @@ CI checks out full history (`fetch-depth: 0`) so the count is right.
 
 Ruleset `main-green`: PR required, squash-merge only, linear history, required check `ci`, branch
 up to date before merge. See [ADR 0001](adr/0001-justfile-over-dagger.md).
+
+## Designed, not built yet
+
+The walking skeleton (spec 0002) adds a server and real screens. Its design is
+accepted but not built. Until it ships, the sections above describe the repo
+as it is, and this section describes where it is going. Full detail:
+[technical spec 0002](design/0002-walking-skeleton-tech.md).
+
+- **Server:** one Node process (Hono) in `server/` serves the web host page,
+  the bundles and a JSON API under `/api`. Data is in PostgreSQL, through plain
+  SQL and SQL migrations. Tests use PGlite. See [ADR 0007](adr/0007-typescript-api-and-postgres.md).
+- **Sign-in:** 6-digit emailed codes, server-side sessions for 30 days from
+  last use; a cookie on web and a bearer token on native. Email goes through
+  Postmark. See [ADR 0003](adr/0003-email-code-sign-in-and-sessions.md).
+- **Data and access:** all data belongs to a garden; accounts get a role on a
+  garden (`owner` only, in this slice). One `authorize` check per request;
+  no access answers 404. See [ADR 0004](adr/0004-garden-membership-access-control.md).
+- **Sync:** online only; the server is the single store; screens load when
+  they open; creates use client-made ids so retries never duplicate. See
+  [ADR 0005](adr/0005-online-only-sync-and-idempotent-saves.md).
+- **Client:** shared rules in `shared/`; host ports for navigation, secure
+  storage and window width; an in-app router; a web host page in `web/`;
+  design tokens in `src/ui/tokens.ts`. See [ADR 0006](adr/0006-host-bridge-and-in-app-router.md).
+- **Tests:** unit, api, component and e2e (Playwright on the web bundle). See
+  [ADR 0012](adr/0012-test-strategy.md).
